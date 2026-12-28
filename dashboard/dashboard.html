@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Recipe Tabulator</title>
+    <link rel="stylesheet" href="../shared/shell.css" />
+  </head>
+  <body>
+    <main class="page">
+      <nav class="nav-row">
+        <a href="https://azuritian.com/recipe-tabulator/privacy" data-i18n="dashboardPrivacyLink" target="_blank" rel="noopener noreferrer"></a>
+        <a href="../options/options.html" data-i18n="dashboardOpenSettings"></a>
+      </nav>
+      <h1 data-i18n="dashboardHeading"></h1>
+      <p id="quota-warning" class="status" data-kind="info" hidden></p>
+
+      <section id="library-empty" class="panel-empty">
+        <p data-i18n="dashboardEmpty"></p>
+      </section>
+
+      <section id="library-list" class="stack" hidden></section>
+
+      <section id="library-detail" hidden>
+        <div class="actions" style="margin-bottom: 0.75rem">
+          <button type="button" id="back-to-list" data-i18n="dashboardBackToList"></button>
+          <button type="button" id="edit-recipe" data-i18n="editRecipe"></button>
+          <button type="button" id="delete-recipe" data-i18n="dashboardDelete"></button>
+        </div>
+        <p id="detail-title" class="selected-title"></p>
+        <p id="detail-meta" class="field-hint"></p>
+        <p id="detail-changed" class="status" data-kind="info" hidden></p>
+        <div class="legend" aria-label="Legend">
+          <span><i class="sw prep"></i> Prep</span>
+          <span><i class="sw prep"></i> Keep</span>
+          <span><i class="sw tool"></i> Tool</span>
+          <span><i class="sw step"></i> Step</span>
+          <span><i class="half"></i> Partial amount</span>
+        </div>
+        <div id="detail-table-root" class="rt-table-root"></div>
+      </section>
+    </main>
+    <script type="module" src="dashboard.js"></script>
+  </body>
+</html>

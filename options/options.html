@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Settings</title>
+    <link rel="stylesheet" href="../shared/shell.css" />
+  </head>
+  <body>
+    <main class="page">
+      <div class="opt-top">
+        <img class="brand-logo" src="../icons/icon-32.png" alt="" width="24" height="24" />
+        <b data-i18n="extName"></b>
+        <a href="../dashboard/dashboard.html" data-i18n="dashboardHeading"></a>
+        <a href="https://azuritian.com/recipe-tabulator/privacy" data-i18n="dashboardPrivacyLink" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+
+      <div class="opt-body">
+        <h1 data-i18n="optionsHeading"></h1>
+        <p class="lede" data-i18n="optionsIntro"></p>
+
+        <form id="settings-form" class="settings-form" method="post" autocomplete="off">
+          <div class="section">
+            <div class="s-title" data-i18n="optionsEngineLegend"></div>
+            <fieldset class="field">
+              <label class="check-row">
+                <input id="engine-local" type="radio" name="engine" value="local" />
+                <span data-i18n="optionsEngineLocal"></span>
+              </label>
+              <p class="field-hint" data-i18n="optionsEngineLocalHint"></p>
+              <label class="check-row">
+                <input id="engine-model" type="radio" name="engine" value="model" />
+                <span data-i18n="optionsEngineModel"></span>
+              </label>
+              <p class="field-hint" data-i18n="optionsEngineModelHint"></p>
+            </fieldset>
+          </div>
+
+          <div class="section" id="provider-section">
+            <div class="s-title" data-i18n="optionsProviderKeySection"></div>
+            <div class="field">
+              <label for="provider" data-i18n="optionsProviderLabel"></label>
+              <select id="provider" name="provider"></select>
+            </div>
+            <p id="provider-help-gemini" class="field-hint">
+              <span data-i18n="optionsGeminiKeyHelp"></span>
+              <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" data-i18n="optionsGeminiConsoleLink"></a>.
+            </p>
+            <p id="provider-help-xai" class="field-hint" hidden>
+              <span data-i18n="optionsXaiKeyHelp"></span>
+              <a href="https://console.x.ai/" target="_blank" rel="noopener noreferrer" data-i18n="optionsXaiConsoleLink"></a>.
+              <span data-i18n="optionsXaiBillingHelp"></span>
+            </p>
+
+            <div class="field">
+              <label for="api-key">
+                <span data-i18n="optionsApiKeyLabel"></span>
+                <span id="key-badge" class="badge unverified" hidden></span>
+              </label>
+              <div class="input-wrap">
+                <input
+                  id="api-key"
+                  name="apiKey"
+                  type="password"
+                  spellcheck="false"
+                  autocomplete="off"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  aria-describedby="api-key-hint"
+                  data-i18n="optionsApiKeyPlaceholder"
+                  data-i18n-attr="placeholder"
+                />
+                <button type="button" class="icon-btn" id="toggle-key" aria-label="Show API key" title="Show/hide">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <p id="api-key-hint" class="field-hint" hidden></p>
+              <div class="actions">
+                <button type="button" class="primary" id="verify-key" data-i18n="optionsVerifyKey"></button>
+                <button type="button" id="clear-key" data-i18n="optionsClearKey"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="section" id="model-section">
+            <div class="s-title" data-i18n="optionsModelLabel"></div>
+            <div class="field">
+              <div class="field-row">
+                <select id="model" name="model"></select>
+                <button type="button" id="refresh-models" data-i18n="optionsRefreshModels"></button>
+              </div>
+              <p id="models-meta" class="field-hint"></p>
+            </div>
+            <div class="field">
+              <label for="model-override" data-i18n="optionsModelOverrideLabel"></label>
+              <input
+                id="model-override"
+                name="modelOverride"
+                type="text"
+                spellcheck="false"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                aria-describedby="model-override-hint"
+                data-i18n="optionsModelOverridePlaceholder"
+                data-i18n-attr="placeholder"
+              />
+              <p id="model-override-hint" class="field-hint" data-i18n="optionsModelOverrideHint"></p>
+            </div>
+            <div class="field">
+              <label for="reasoning" data-i18n="optionsReasoningLabel"></label>
+              <select id="reasoning" name="reasoning">
+                <option value="default" data-i18n="optionsReasoningDefault"></option>
+                <option value="low" data-i18n="optionsReasoningLow"></option>
+                <option value="medium" data-i18n="optionsReasoningMedium"></option>
+                <option value="high" data-i18n="optionsReasoningHigh"></option>
+              </select>
+              <p class="field-hint" data-i18n="optionsReasoningHint"></p>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="s-title" data-i18n="optionsAdvancedSection"></div>
+            <fieldset class="field">
+              <label class="check-row">
+                <input id="text-cap-enabled" type="checkbox" />
+                <span data-i18n="optionsTextCapEnable"></span>
+              </label>
+              <input
+                id="text-cap"
+                name="textCap"
+                type="number"
+                min="1000"
+                step="1000"
+                value="30000"
+                disabled
+              />
+              <p class="field-hint" data-i18n="optionsTextCapHint"></p>
+            </fieldset>
+
+            <fieldset class="field">
+              <label class="check-row">
+                <input id="use-sample-recipe" type="checkbox" />
+                <span data-i18n="optionsUseSampleRecipe"></span>
+              </label>
+              <p class="field-hint" data-i18n="optionsUseSampleRecipeHint"></p>
+            </fieldset>
+
+            <fieldset class="field">
+              <label class="check-row">
+                <input id="show-tools-in-steps" type="checkbox" />
+                <span data-i18n="optionsShowToolsInSteps"></span>
+              </label>
+              <p class="field-hint" data-i18n="optionsShowToolsInStepsHint"></p>
+            </fieldset>
+          </div>
+
+          <div class="opt-actions">
+            <button type="submit" class="primary" id="save" data-i18n="optionsSave"></button>
+          </div>
+        </form>
+
+        <div id="status" class="status" role="status" aria-live="polite" hidden style="margin: 0 24px"></div>
+      </div>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

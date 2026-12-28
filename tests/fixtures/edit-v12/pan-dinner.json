@@ -1,0 +1,280 @@
+{
+  "id": "edit-v12-pan",
+  "name": "Pan dinner",
+  "sourceUrl": "https://example.test/edit-v12-pan",
+  "savedAt": 1710000000000,
+  "needsReview": false,
+  "isUserEdited": true,
+  "editedFromId": "",
+  "payload": {
+    "version": 1,
+    "recipe": {
+      "title": "Pan dinner",
+      "notes": ""
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "step:s1",
+          "kind": "step",
+          "label": "Warm oil",
+          "orderHint": 0
+        },
+        {
+          "id": "step:s2",
+          "kind": "step",
+          "label": "Cook onion",
+          "orderHint": 1
+        },
+        {
+          "id": "step:s3",
+          "kind": "step",
+          "label": "Cook garlic",
+          "orderHint": 2
+        },
+        {
+          "id": "step:s4",
+          "kind": "step",
+          "label": "Toast",
+          "orderHint": 3
+        },
+        {
+          "id": "step:s5",
+          "kind": "step",
+          "label": "Plate",
+          "orderHint": 4
+        },
+        {
+          "id": "row:oil",
+          "kind": "ingredient",
+          "label": "oil",
+          "orderHint": 0,
+          "totalAmount": {
+            "value": 1,
+            "unit": "count",
+            "display": "1"
+          }
+        },
+        {
+          "id": "row:onion",
+          "kind": "ingredient",
+          "label": "onion",
+          "orderHint": 1,
+          "totalAmount": {
+            "value": 1,
+            "unit": "count",
+            "display": "1"
+          }
+        },
+        {
+          "id": "row:garlic",
+          "kind": "ingredient",
+          "label": "garlic",
+          "orderHint": 2,
+          "totalAmount": {
+            "value": 1,
+            "unit": "count",
+            "display": "1"
+          }
+        },
+        {
+          "id": "row:bread",
+          "kind": "ingredient",
+          "label": "bread",
+          "orderHint": 3,
+          "totalAmount": {
+            "value": 1,
+            "unit": "count",
+            "display": "1"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "row:oil",
+          "to": "step:s1",
+          "kind": "used_in",
+          "amount": {
+            "value": 1,
+            "unit": "count",
+            "display": ""
+          }
+        },
+        {
+          "from": "row:onion",
+          "to": "step:s2",
+          "kind": "used_in",
+          "amount": {
+            "value": 1,
+            "unit": "count",
+            "display": ""
+          }
+        },
+        {
+          "from": "row:garlic",
+          "to": "step:s3",
+          "kind": "used_in",
+          "amount": {
+            "value": 1,
+            "unit": "count",
+            "display": ""
+          }
+        },
+        {
+          "from": "row:bread",
+          "to": "step:s4",
+          "kind": "used_in",
+          "amount": {
+            "value": 1,
+            "unit": "count",
+            "display": ""
+          }
+        }
+      ]
+    },
+    "table": {
+      "columns": [
+        {
+          "id": "s1",
+          "index": 0,
+          "label": "Warm oil",
+          "ingredientRowIds": [
+            "oil"
+          ],
+          "tools": [
+            {
+              "name": "skillet"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "index": 1,
+          "label": "Cook onion",
+          "ingredientRowIds": [
+            "oil",
+            "onion"
+          ]
+        },
+        {
+          "id": "s3",
+          "index": 2,
+          "label": "Cook garlic",
+          "ingredientRowIds": [
+            "garlic"
+          ]
+        },
+        {
+          "id": "s4",
+          "index": 3,
+          "label": "Toast",
+          "ingredientRowIds": [
+            "bread"
+          ],
+          "tools": [
+            {
+              "name": " Skillet"
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "index": 4,
+          "label": "Plate",
+          "ingredientRowIds": [
+            "oil",
+            "onion",
+            "garlic",
+            "bread"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "oil",
+          "kind": "ingredient",
+          "label": "oil",
+          "totalAmount": {
+            "value": 1,
+            "unit": "count",
+            "display": "1"
+          },
+          "cells": [
+            {
+              "columnId": "s1",
+              "display": "",
+              "amount": {
+                "value": 1,
+                "unit": "count",
+                "display": ""
+              }
+            }
+          ]
+        },
+        {
+          "id": "onion",
+          "kind": "ingredient",
+          "label": "onion",
+          "totalAmount": {
+            "value": 1,
+            "unit": "count",
+            "display": "1"
+          },
+          "cells": [
+            {
+              "columnId": "s2",
+              "display": "",
+              "amount": {
+                "value": 1,
+                "unit": "count",
+                "display": ""
+              }
+            }
+          ]
+        },
+        {
+          "id": "garlic",
+          "kind": "ingredient",
+          "label": "garlic",
+          "totalAmount": {
+            "value": 1,
+            "unit": "count",
+            "display": "1"
+          },
+          "cells": [
+            {
+              "columnId": "s3",
+              "display": "",
+              "amount": {
+                "value": 1,
+                "unit": "count",
+                "display": ""
+              }
+            }
+          ]
+        },
+        {
+          "id": "bread",
+          "kind": "ingredient",
+          "label": "bread",
+          "totalAmount": {
+            "value": 1,
+            "unit": "count",
+            "display": "1"
+          },
+          "cells": [
+            {
+              "columnId": "s4",
+              "display": "",
+              "amount": {
+                "value": 1,
+                "unit": "count",
+                "display": ""
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

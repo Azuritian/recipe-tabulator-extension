@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Recipe Tabulator</title>
+    <link rel="stylesheet" href="../shared/shell.css" />
+  </head>
+  <body>
+    <main class="popup-shell">
+      <h1>
+        <img class="brand-logo" src="../icons/icon-32.png" alt="" width="26" height="26" />
+        <span data-i18n="extName"></span>
+      </h1>
+      <div class="stack">
+        <button type="button" class="primary" id="extract" data-i18n="popupExtract"></button>
+        <button type="button" id="open-side-panel" data-i18n="popupOpenSidePanel"></button>
+        <button type="button" id="open-dashboard" data-i18n="popupOpenDashboard"></button>
+        <button type="button" id="open-options" data-i18n="popupOpenOptions"></button>
+      </div>
+      <p id="popup-status" class="status" role="status" aria-live="polite" hidden></p>
+      <p class="field-hint" data-i18n="popupPhaseNote"></p>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

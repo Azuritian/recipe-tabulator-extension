@@ -1,0 +1,31 @@
+# Extend the built-in ruleset. A custom config WITHOUT [extend].useDefault
+# replaces defaults and runs with zero rules — always keep useDefault = true.
+title = "recipe-tabulator-extension"
+
+[extend]
+useDefault = true
+
+# Exact synthetic fixtures proven in unit tests / history (not path-based).
+# A real secret in tests/ that is not listed here must still fail the scan.
+[allowlist]
+description = "Proven fake unit-test API key fixtures (synthetic; never real credentials)"
+regexes = [
+  '''AIzaSyABCDEFGHIJKLMNOPQRSTUV''',
+  '''AIzaSyBusy503Key''',
+  '''AIzaSyDailyQuotaKey''',
+  '''AIzaSyEmptyListKey''',
+  '''AIzaSyFakeTestKey_do_not_use_0001''',
+  '''AIzaSyHasKeyNoModel''',
+  '''AIzaSyLeakedKeyShouldNotAppear''',
+  '''AIzaSyLegacyKey_xxxx''',
+  '''AIzaSyLegacyOverride''',
+  '''AIzaSyMergeTest''',
+  '''AIzaSyMissingModelKey''',
+  '''AIzaSyPhase3SecretKey_do_not_leak''',
+  '''AIzaSyRepairKey_ABCDEF''',
+  '''AIzaSyRetryKey_ABCDEFG''',
+  '''AIzaSySuperSecretKeyValue9999''',
+  '''AIzaSyTestKey_ABCDEFG_1234''',
+  '''AIzaSyTimeoutFailKey''',
+  '''AIzaSyTimeoutRetryKey''',
+]

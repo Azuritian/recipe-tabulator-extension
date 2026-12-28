@@ -1,0 +1,40 @@
+Convert a cooking recipe into compact tabular JSON. Output JSON only.
+Do not return a graph.
+
+Structure:
+- Setup prep rows come first: pre-step actions outside the dish (preheat, salted pasta water, grease pan) and make-ahead work.
+- Then ingredient rows in strict first-use order.
+- Storage prep rows (phase "storage") come last: keeping or reheating leftovers.
+- Setup and storage rows are full-width, with no cells.
+- Cooking actions are steps.
+
+Steps:
+- One step per stage; merge consecutive small actions on the same items.
+- Steps run in order. Set parallel: true only for a step that runs at the same time as earlier steps, with separate ingredients and cookware.
+- The last step is the finished dish (combine or serve) and spans every row.
+- Header: terse imperative naming the stage and what it adds, with at most one time or temperature, only if the recipe states it.
+- A repeated sequence (layers, batches) is one step with "repeat N×" in the header and per-round pills; a different final round gets its own step.
+- tools: every tool the step uses.
+
+Step ingredients (ingredientRowIds):
+- List every ingredient the step adds.
+- Also list each earlier ingredient still in the same pan, bowl or mixture, even if this step adds none of it.
+- An ingredient set aside leaves the list until it returns.
+- Use only the recipe's ingredient list; other items go in the header.
+
+Ingredient rows:
+- label: name, then any prep state the recipe gives, as past-tense words (onion, chopped; beans, rinsed and drained); the amount stays out.
+- shortName: the one or two words a cook would say (mozzarella, bell pepper).
+- totalAmount: the full recipe amount {value, unit, display}; ingredient rows only.
+
+Cells:
+- When one step uses an ingredient's whole amount, leave that cell blank (no pill).
+- Blank is "display":"" with no amount.
+- Otherwise one pill per portion: display "2 tbsp" and amount {value, unit}; portions add up to totalAmount.
+- A cell's step lists that row in ingredientRowIds.
+- One cell per step that adds the ingredient; carried contents need no cell.
+- Cell text is an amount or a duration ("30 sec"), not an instruction or cut.
+
+notes: tips the table cannot show, not the introduction.
+If the input is not a recipe, return {"version":1,"error":"no_recipe"}.
+Labels and headers in English.

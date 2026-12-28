@@ -1,0 +1,158 @@
+{
+  "id": "edit-v12-legacy",
+  "name": "Legacy mushrooms",
+  "sourceUrl": "https://example.test/edit-v12-legacy",
+  "savedAt": 1710000000000,
+  "needsReview": false,
+  "isUserEdited": true,
+  "editedFromId": "",
+  "payload": {
+    "version": 1,
+    "recipe": {
+      "title": "Legacy mushrooms",
+      "notes": ""
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "step:s1",
+          "kind": "step",
+          "label": "Season",
+          "orderHint": 0
+        },
+        {
+          "id": "step:s2",
+          "kind": "step",
+          "label": "Cook mushrooms",
+          "orderHint": 1
+        },
+        {
+          "id": "step:s3",
+          "kind": "step",
+          "label": "Plate",
+          "orderHint": 2
+        },
+        {
+          "id": "row:chicken",
+          "kind": "ingredient",
+          "label": "chicken",
+          "orderHint": 0,
+          "totalAmount": {
+            "value": 1,
+            "unit": "count",
+            "display": "1"
+          }
+        },
+        {
+          "id": "row:mushrooms",
+          "kind": "ingredient",
+          "label": "mushrooms",
+          "orderHint": 1,
+          "totalAmount": {
+            "value": 1,
+            "unit": "count",
+            "display": "1"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "row:chicken",
+          "to": "step:s1",
+          "kind": "used_in",
+          "amount": {
+            "value": 1,
+            "unit": "count",
+            "display": ""
+          }
+        },
+        {
+          "from": "row:mushrooms",
+          "to": "step:s2",
+          "kind": "used_in",
+          "amount": {
+            "value": 1,
+            "unit": "count",
+            "display": ""
+          }
+        }
+      ]
+    },
+    "table": {
+      "columns": [
+        {
+          "id": "s1",
+          "index": 0,
+          "label": "Season",
+          "ingredientRowIds": [
+            "chicken"
+          ]
+        },
+        {
+          "id": "s2",
+          "index": 1,
+          "label": "Cook mushrooms",
+          "ingredientRowIds": [
+            "mushrooms"
+          ],
+          "after": [
+            "s1"
+          ]
+        },
+        {
+          "id": "s3",
+          "index": 2,
+          "label": "Plate",
+          "ingredientRowIds": [
+            "chicken",
+            "mushrooms"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "chicken",
+          "kind": "ingredient",
+          "label": "chicken",
+          "totalAmount": {
+            "value": 1,
+            "unit": "count",
+            "display": "1"
+          },
+          "cells": [
+            {
+              "columnId": "s1",
+              "display": "",
+              "amount": {
+                "value": 1,
+                "unit": "count",
+                "display": ""
+              }
+            }
+          ]
+        },
+        {
+          "id": "mushrooms",
+          "kind": "ingredient",
+          "label": "mushrooms",
+          "totalAmount": {
+            "value": 1,
+            "unit": "count",
+            "display": "1"
+          },
+          "cells": [
+            {
+              "columnId": "s2",
+              "display": "",
+              "amount": {
+                "value": 1,
+                "unit": "count",
+                "display": ""
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

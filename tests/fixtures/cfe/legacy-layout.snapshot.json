@@ -1,0 +1,829 @@
+{
+  "beef-stroganoff": {
+    "rowIds": [
+      "ing_1",
+      "ing_2",
+      "ing_3",
+      "ing_4",
+      "ing_5",
+      "ing_6",
+      "ing_7",
+      "ing_8",
+      "ing_9",
+      "ing_10"
+    ],
+    "cells": [
+      {
+        "rowIndex": 0,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "beef tenderloin, cut into thin 1 x 2-in. (2.5 x 5.1-cm) strips 1-1/2 lb. (700 g)"
+      },
+      {
+        "rowIndex": 0,
+        "col": 1,
+        "rowspan": 2,
+        "colspan": 1,
+        "tag": "td",
+        "columnId": "s1",
+        "instruction": true,
+        "text": "brown"
+      },
+      {
+        "rowIndex": 0,
+        "col": 2,
+        "rowspan": 1,
+        "colspan": 4,
+        "tag": "td",
+        "columnId": null,
+        "instruction": false,
+        "text": ""
+      },
+      {
+        "rowIndex": 0,
+        "col": 6,
+        "rowspan": 8,
+        "colspan": 1,
+        "tag": "td",
+        "columnId": "s6",
+        "instruction": true,
+        "text": "simmer until beef is reheated"
+      },
+      {
+        "rowIndex": 0,
+        "col": 7,
+        "rowspan": 10,
+        "colspan": 1,
+        "tag": "td",
+        "columnId": "s7",
+        "instruction": true,
+        "text": "add dill and season to taste"
+      },
+      {
+        "rowIndex": 1,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "butter 2 Tbs."
+      },
+      {
+        "rowIndex": 1,
+        "col": 2,
+        "rowspan": 2,
+        "colspan": 1,
+        "tag": "td",
+        "columnId": "s2",
+        "instruction": true,
+        "text": "cook until translucent; deglaze pan"
+      },
+      {
+        "rowIndex": 1,
+        "col": 3,
+        "rowspan": 3,
+        "colspan": 1,
+        "tag": "td",
+        "columnId": "s3",
+        "instruction": true,
+        "text": "cook until liquid evaporates, 15 min."
+      },
+      {
+        "rowIndex": 1,
+        "col": 4,
+        "rowspan": 5,
+        "colspan": 1,
+        "tag": "td",
+        "columnId": "s4",
+        "instruction": true,
+        "text": "reduce until sauce coats mushrooms"
+      },
+      {
+        "rowIndex": 1,
+        "col": 5,
+        "rowspan": 7,
+        "colspan": 1,
+        "tag": "td",
+        "columnId": "s5",
+        "instruction": true,
+        "text": "stir in"
+      },
+      {
+        "rowIndex": 2,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "onion, fine dice 1/2 medium (60 g)"
+      },
+      {
+        "rowIndex": 2,
+        "col": 1,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "td",
+        "columnId": null,
+        "instruction": false,
+        "text": ""
+      },
+      {
+        "rowIndex": 3,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "button mushrooms, slice thickly 8 oz. (225 g)"
+      },
+      {
+        "rowIndex": 3,
+        "col": 1,
+        "rowspan": 1,
+        "colspan": 2,
+        "tag": "td",
+        "columnId": null,
+        "instruction": false,
+        "text": ""
+      },
+      {
+        "rowIndex": 4,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "beef broth 3/4 cup (180 mL)"
+      },
+      {
+        "rowIndex": 4,
+        "col": 1,
+        "rowspan": 2,
+        "colspan": 3,
+        "tag": "td",
+        "columnId": null,
+        "instruction": false,
+        "text": ""
+      },
+      {
+        "rowIndex": 5,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "cognac 2 Tbs. (30 mL)"
+      },
+      {
+        "rowIndex": 6,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "sour cream 1 cup (230 g)"
+      },
+      {
+        "rowIndex": 6,
+        "col": 1,
+        "rowspan": 2,
+        "colspan": 4,
+        "tag": "td",
+        "columnId": null,
+        "instruction": false,
+        "text": ""
+      },
+      {
+        "rowIndex": 7,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "Dijon mustard 1 Tbs. (15 g)"
+      },
+      {
+        "rowIndex": 8,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "dried dill weed 1 tsp. (1 g)"
+      },
+      {
+        "rowIndex": 8,
+        "col": 1,
+        "rowspan": 2,
+        "colspan": 6,
+        "tag": "td",
+        "columnId": null,
+        "instruction": false,
+        "text": ""
+      },
+      {
+        "rowIndex": 9,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "&amp; pepper salt"
+      }
+    ]
+  },
+  "ratatouille": {
+    "rowIds": [
+      "ing_1",
+      "ing_2",
+      "ing_3",
+      "ing_4",
+      "ing_5",
+      "ing_6",
+      "ing_7",
+      "ing_8",
+      "ing_9",
+      "ing_10",
+      "ing_11",
+      "ing_12",
+      "ing_13"
+    ],
+    "cells": [
+      {
+        "rowIndex": 0,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "olive oil 2 Tbs."
+      },
+      {
+        "rowIndex": 0,
+        "col": 1,
+        "rowspan": 2,
+        "colspan": 1,
+        "tag": "td",
+        "columnId": "s1",
+        "instruction": true,
+        "text": "saute until aromatic over medium heat (1 min)"
+      },
+      {
+        "rowIndex": 0,
+        "col": 2,
+        "rowspan": 3,
+        "colspan": 1,
+        "tag": "td",
+        "columnId": "s2",
+        "instruction": true,
+        "text": "saute until translucent (4-5 min)"
+      },
+      {
+        "rowIndex": 0,
+        "col": 3,
+        "rowspan": 4,
+        "colspan": 1,
+        "tag": "td",
+        "columnId": "s3",
+        "instruction": true,
+        "text": "mix in and cook until color deepens (1 min)"
+      },
+      {
+        "rowIndex": 0,
+        "col": 4,
+        "rowspan": 5,
+        "colspan": 1,
+        "tag": "td",
+        "columnId": "s4",
+        "instruction": true,
+        "text": "deglaze pan"
+      },
+      {
+        "rowIndex": 0,
+        "col": 5,
+        "rowspan": 9,
+        "colspan": 1,
+        "tag": "td",
+        "columnId": "s5",
+        "instruction": true,
+        "text": "simmer, stirring often until vegetables are tender (10-12 min)"
+      },
+      {
+        "rowIndex": 0,
+        "col": 6,
+        "rowspan": 10,
+        "colspan": 1,
+        "tag": "td",
+        "columnId": "s6",
+        "instruction": true,
+        "text": "stir in and heat until warm (1 min)"
+      },
+      {
+        "rowIndex": 0,
+        "col": 7,
+        "rowspan": 12,
+        "colspan": 1,
+        "tag": "td",
+        "columnId": "s7",
+        "instruction": true,
+        "text": "stir in and take off heat"
+      },
+      {
+        "rowIndex": 0,
+        "col": 8,
+        "rowspan": 13,
+        "colspan": 1,
+        "tag": "td",
+        "columnId": "s8",
+        "instruction": true,
+        "text": "season to taste"
+      },
+      {
+        "rowIndex": 1,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "garlic, mince 6 cloves"
+      },
+      {
+        "rowIndex": 2,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "onion, dice 1 medium (200 g)"
+      },
+      {
+        "rowIndex": 2,
+        "col": 1,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "td",
+        "columnId": null,
+        "instruction": false,
+        "text": ""
+      },
+      {
+        "rowIndex": 3,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "tomato paste 1 Tbs. (16 g)"
+      },
+      {
+        "rowIndex": 3,
+        "col": 1,
+        "rowspan": 1,
+        "colspan": 2,
+        "tag": "td",
+        "columnId": null,
+        "instruction": false,
+        "text": ""
+      },
+      {
+        "rowIndex": 4,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "chicken or vegetable stock 3/4 cup (180 mL)"
+      },
+      {
+        "rowIndex": 4,
+        "col": 1,
+        "rowspan": 1,
+        "colspan": 3,
+        "tag": "td",
+        "columnId": null,
+        "instruction": false,
+        "text": ""
+      },
+      {
+        "rowIndex": 5,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "eggplant, dice 1 large (450 g)"
+      },
+      {
+        "rowIndex": 5,
+        "col": 1,
+        "rowspan": 4,
+        "colspan": 4,
+        "tag": "td",
+        "columnId": null,
+        "instruction": false,
+        "text": ""
+      },
+      {
+        "rowIndex": 6,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "zucchini, quarter &amp; slice 1 medium (140 g)"
+      },
+      {
+        "rowIndex": 7,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "brown mushrooms (cremini), quarter 5 medium (100 g)"
+      },
+      {
+        "rowIndex": 8,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "green bell pepper, dice 1 medium (150 g)"
+      },
+      {
+        "rowIndex": 9,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "can diced tomatoes, drain 14-1/2 oz. (411 g)"
+      },
+      {
+        "rowIndex": 9,
+        "col": 1,
+        "rowspan": 1,
+        "colspan": 5,
+        "tag": "td",
+        "columnId": null,
+        "instruction": false,
+        "text": ""
+      },
+      {
+        "rowIndex": 10,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "parsley, chop 5 sprigs Italian (flat-leaf)"
+      },
+      {
+        "rowIndex": 10,
+        "col": 1,
+        "rowspan": 2,
+        "colspan": 6,
+        "tag": "td",
+        "columnId": null,
+        "instruction": false,
+        "text": ""
+      },
+      {
+        "rowIndex": 11,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "Basil, chop 4 sprigs"
+      },
+      {
+        "rowIndex": 12,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "&amp; pepper salt"
+      },
+      {
+        "rowIndex": 12,
+        "col": 1,
+        "rowspan": 1,
+        "colspan": 7,
+        "tag": "td",
+        "columnId": null,
+        "instruction": false,
+        "text": ""
+      }
+    ]
+  },
+  "chicken-mushroom-marsala": {
+    "rowIds": [
+      "ing_1",
+      "ing_2",
+      "ing_3",
+      "ing_4",
+      "ing_5",
+      "ing_6"
+    ],
+    "cells": [
+      {
+        "rowIndex": 0,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "breasts, brine 3 chicken"
+      },
+      {
+        "rowIndex": 0,
+        "col": 1,
+        "rowspan": 3,
+        "colspan": 1,
+        "tag": "td",
+        "columnId": "s1",
+        "instruction": true,
+        "text": "season"
+      },
+      {
+        "rowIndex": 0,
+        "col": 2,
+        "rowspan": 3,
+        "colspan": 1,
+        "tag": "td",
+        "columnId": "s2",
+        "instruction": true,
+        "text": "cook medium-high"
+      },
+      {
+        "rowIndex": 0,
+        "col": 3,
+        "rowspan": 3,
+        "colspan": 1,
+        "tag": "td",
+        "columnId": "s3",
+        "instruction": true,
+        "text": "remove"
+      },
+      {
+        "rowIndex": 0,
+        "col": 4,
+        "rowspan": 3,
+        "colspan": 3,
+        "tag": "td",
+        "columnId": null,
+        "instruction": false,
+        "text": ""
+      },
+      {
+        "rowIndex": 0,
+        "col": 7,
+        "rowspan": 6,
+        "colspan": 1,
+        "tag": "td",
+        "columnId": "s7",
+        "instruction": true,
+        "text": "coat with sauce"
+      },
+      {
+        "rowIndex": 1,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "salt to taste"
+      },
+      {
+        "rowIndex": 2,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "pepper to taste"
+      },
+      {
+        "rowIndex": 3,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "button mushrooms, slice 4 oz. (120 g)"
+      },
+      {
+        "rowIndex": 3,
+        "col": 1,
+        "rowspan": 1,
+        "colspan": 3,
+        "tag": "td",
+        "columnId": null,
+        "instruction": false,
+        "text": ""
+      },
+      {
+        "rowIndex": 3,
+        "col": 4,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "td",
+        "columnId": "s4",
+        "instruction": true,
+        "text": "cook 1 min."
+      },
+      {
+        "rowIndex": 3,
+        "col": 5,
+        "rowspan": 2,
+        "colspan": 1,
+        "tag": "td",
+        "columnId": "s5",
+        "instruction": true,
+        "text": "reduce"
+      },
+      {
+        "rowIndex": 3,
+        "col": 6,
+        "rowspan": 3,
+        "colspan": 1,
+        "tag": "td",
+        "columnId": "s6",
+        "instruction": true,
+        "text": "reduce"
+      },
+      {
+        "rowIndex": 4,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "sweet marsala wine 1 cup"
+      },
+      {
+        "rowIndex": 4,
+        "col": 1,
+        "rowspan": 1,
+        "colspan": 4,
+        "tag": "td",
+        "columnId": null,
+        "instruction": false,
+        "text": ""
+      },
+      {
+        "rowIndex": 5,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "heavy cream 4 Tbs."
+      },
+      {
+        "rowIndex": 5,
+        "col": 1,
+        "rowspan": 1,
+        "colspan": 5,
+        "tag": "td",
+        "columnId": null,
+        "instruction": false,
+        "text": ""
+      }
+    ]
+  },
+  "sample-recipe": {
+    "rowIds": [
+      "prep_heat",
+      "ing_oil",
+      "ing_eggs",
+      "ing_bread"
+    ],
+    "cells": [
+      {
+        "rowIndex": 0,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 4,
+        "tag": "td",
+        "columnId": null,
+        "instruction": false,
+        "text": "PREP Preheat skillet over medium heat"
+      },
+      {
+        "rowIndex": 1,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "olive oil 2 tbsp"
+      },
+      {
+        "rowIndex": 1,
+        "col": 1,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "td",
+        "columnId": "step_1",
+        "instruction": true,
+        "text": "Warm oil skillet 1 tbsp olive ×"
+      },
+      {
+        "rowIndex": 1,
+        "col": 2,
+        "rowspan": 2,
+        "colspan": 1,
+        "tag": "td",
+        "columnId": "step_2",
+        "instruction": true,
+        "text": "Cook eggs, ~3 min skillet 1 tbsp olive ×"
+      },
+      {
+        "rowIndex": 1,
+        "col": 3,
+        "rowspan": 3,
+        "colspan": 1,
+        "tag": "td",
+        "columnId": "step_3",
+        "instruction": true,
+        "text": "Toast and plate"
+      },
+      {
+        "rowIndex": 2,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "eggs 4"
+      },
+      {
+        "rowIndex": 2,
+        "col": 1,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "td",
+        "columnId": null,
+        "instruction": false,
+        "text": ""
+      },
+      {
+        "rowIndex": 3,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "tag": "th",
+        "columnId": null,
+        "instruction": false,
+        "text": "bread 2 slices"
+      },
+      {
+        "rowIndex": 3,
+        "col": 1,
+        "rowspan": 1,
+        "colspan": 2,
+        "tag": "td",
+        "columnId": null,
+        "instruction": false,
+        "text": ""
+      }
+    ]
+  }
+}

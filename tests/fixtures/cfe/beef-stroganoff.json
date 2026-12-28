@@ -1,0 +1,444 @@
+{
+  "source": "https://www.cookingforengineers.com/recipe/122/Beef-Stroganoff",
+  "title": "Beef Stroganoff",
+  "note": "Derived by tools from the CFE HTML table. Prep cells (column 1, rowspan 1) are folded into the ingredient label. expectedSteps = the CFE step cells (rows are 0-based ingredient-row indexes). expectedGaps = idle stretches in step-column coordinates (colStart/colEnd are 0-based step indexes; CFE prep column dropped): one cell per stretch, identical stretches on adjacent rows merged by rowspan, no right border so it opens into the step named in opensInto.",
+  "table": {
+    "columns": [
+      {
+        "id": "s1",
+        "label": "brown",
+        "index": 0
+      },
+      {
+        "id": "s2",
+        "label": "cook until translucent; deglaze pan",
+        "index": 1
+      },
+      {
+        "id": "s3",
+        "label": "cook until liquid evaporates, 15 min.",
+        "index": 2
+      },
+      {
+        "id": "s4",
+        "label": "reduce until sauce coats mushrooms",
+        "index": 3
+      },
+      {
+        "id": "s5",
+        "label": "stir in",
+        "index": 4
+      },
+      {
+        "id": "s6",
+        "label": "simmer until beef is reheated",
+        "index": 5
+      },
+      {
+        "id": "s7",
+        "label": "add dill and season to taste",
+        "index": 6
+      }
+    ],
+    "rows": [
+      {
+        "id": "ing_1",
+        "kind": "ingredient",
+        "label": "beef tenderloin, cut into thin 1 x 2-in. (2.5 x 5.1-cm) strips",
+        "totalAmount": {
+          "display": "1-1/2 lb. (700 g)"
+        },
+        "cells": [
+          {
+            "columnId": "s1",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s6",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s7",
+            "display": "",
+            "amount": {}
+          }
+        ]
+      },
+      {
+        "id": "ing_2",
+        "kind": "ingredient",
+        "label": "butter",
+        "totalAmount": {
+          "display": "2 Tbs."
+        },
+        "cells": [
+          {
+            "columnId": "s1",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s2",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s3",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s4",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s5",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s6",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s7",
+            "display": "",
+            "amount": {}
+          }
+        ]
+      },
+      {
+        "id": "ing_3",
+        "kind": "ingredient",
+        "label": "onion, fine dice",
+        "totalAmount": {
+          "display": "1/2 medium (60 g)"
+        },
+        "cells": [
+          {
+            "columnId": "s2",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s3",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s4",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s5",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s6",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s7",
+            "display": "",
+            "amount": {}
+          }
+        ]
+      },
+      {
+        "id": "ing_4",
+        "kind": "ingredient",
+        "label": "button mushrooms, slice thickly",
+        "totalAmount": {
+          "display": "8 oz. (225 g)"
+        },
+        "cells": [
+          {
+            "columnId": "s3",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s4",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s5",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s6",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s7",
+            "display": "",
+            "amount": {}
+          }
+        ]
+      },
+      {
+        "id": "ing_5",
+        "kind": "ingredient",
+        "label": "beef broth",
+        "totalAmount": {
+          "display": "3/4 cup (180 mL)"
+        },
+        "cells": [
+          {
+            "columnId": "s4",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s5",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s6",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s7",
+            "display": "",
+            "amount": {}
+          }
+        ]
+      },
+      {
+        "id": "ing_6",
+        "kind": "ingredient",
+        "label": "cognac",
+        "totalAmount": {
+          "display": "2 Tbs. (30 mL)"
+        },
+        "cells": [
+          {
+            "columnId": "s4",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s5",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s6",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s7",
+            "display": "",
+            "amount": {}
+          }
+        ]
+      },
+      {
+        "id": "ing_7",
+        "kind": "ingredient",
+        "label": "sour cream",
+        "totalAmount": {
+          "display": "1 cup (230 g)"
+        },
+        "cells": [
+          {
+            "columnId": "s5",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s6",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s7",
+            "display": "",
+            "amount": {}
+          }
+        ]
+      },
+      {
+        "id": "ing_8",
+        "kind": "ingredient",
+        "label": "Dijon mustard",
+        "totalAmount": {
+          "display": "1 Tbs. (15 g)"
+        },
+        "cells": [
+          {
+            "columnId": "s5",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s6",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s7",
+            "display": "",
+            "amount": {}
+          }
+        ]
+      },
+      {
+        "id": "ing_9",
+        "kind": "ingredient",
+        "label": "dried dill weed",
+        "totalAmount": {
+          "display": "1 tsp. (1 g)"
+        },
+        "cells": [
+          {
+            "columnId": "s7",
+            "display": "",
+            "amount": {}
+          }
+        ]
+      },
+      {
+        "id": "ing_10",
+        "kind": "ingredient",
+        "label": "& pepper",
+        "totalAmount": {
+          "display": "salt"
+        },
+        "cells": [
+          {
+            "columnId": "s7",
+            "display": "",
+            "amount": {}
+          }
+        ]
+      }
+    ]
+  },
+  "expectedSteps": [
+    {
+      "columnId": "s1",
+      "label": "brown",
+      "rowStart": 0,
+      "rowEnd": 1,
+      "cfeColumn": 2
+    },
+    {
+      "columnId": "s2",
+      "label": "cook until translucent; deglaze pan",
+      "rowStart": 1,
+      "rowEnd": 2,
+      "cfeColumn": 3
+    },
+    {
+      "columnId": "s3",
+      "label": "cook until liquid evaporates, 15 min.",
+      "rowStart": 1,
+      "rowEnd": 3,
+      "cfeColumn": 4
+    },
+    {
+      "columnId": "s4",
+      "label": "reduce until sauce coats mushrooms",
+      "rowStart": 1,
+      "rowEnd": 5,
+      "cfeColumn": 5
+    },
+    {
+      "columnId": "s5",
+      "label": "stir in",
+      "rowStart": 1,
+      "rowEnd": 7,
+      "cfeColumn": 6
+    },
+    {
+      "columnId": "s6",
+      "label": "simmer until beef is reheated",
+      "rowStart": 0,
+      "rowEnd": 7,
+      "cfeColumn": 7
+    },
+    {
+      "columnId": "s7",
+      "label": "add dill and season to taste",
+      "rowStart": 0,
+      "rowEnd": 9,
+      "cfeColumn": 8
+    }
+  ],
+  "expectedGaps": [
+    {
+      "rowStart": 0,
+      "rowEnd": 0,
+      "colStart": 1,
+      "colEnd": 4,
+      "rowspan": 1,
+      "colspan": 4,
+      "opensInto": "s6",
+      "rightOpen": true
+    },
+    {
+      "rowStart": 2,
+      "rowEnd": 2,
+      "colStart": 0,
+      "colEnd": 0,
+      "rowspan": 1,
+      "colspan": 1,
+      "opensInto": "s2",
+      "rightOpen": true
+    },
+    {
+      "rowStart": 3,
+      "rowEnd": 3,
+      "colStart": 0,
+      "colEnd": 1,
+      "rowspan": 1,
+      "colspan": 2,
+      "opensInto": "s3",
+      "rightOpen": true
+    },
+    {
+      "rowStart": 4,
+      "rowEnd": 5,
+      "colStart": 0,
+      "colEnd": 2,
+      "rowspan": 2,
+      "colspan": 3,
+      "opensInto": "s4",
+      "rightOpen": true
+    },
+    {
+      "rowStart": 6,
+      "rowEnd": 7,
+      "colStart": 0,
+      "colEnd": 3,
+      "rowspan": 2,
+      "colspan": 4,
+      "opensInto": "s5",
+      "rightOpen": true
+    },
+    {
+      "rowStart": 8,
+      "rowEnd": 9,
+      "colStart": 0,
+      "colEnd": 5,
+      "rowspan": 2,
+      "colspan": 6,
+      "opensInto": "s7",
+      "rightOpen": true
+    }
+  ]
+}

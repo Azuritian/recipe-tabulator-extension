@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Edit recipe</title>
+    <link rel="stylesheet" href="../shared/shell.css" />
+    <link rel="stylesheet" href="edit.css" />
+  </head>
+  <body>
+    <main class="page edit-app">
+      <header class="edit-bar">
+        <h1 data-i18n="editHeading">Edit recipe</h1>
+        <div class="actions edit-actions-primary">
+          <button type="button" id="cancel-edit" data-i18n="editCancel">Cancel</button>
+          <button type="button" id="done-edit" class="primary" data-i18n="editDone">Done</button>
+        </div>
+      </header>
+      <p id="edit-status" class="status" hidden></p>
+      <p id="edit-reason" role="status" hidden></p>
+      <div id="editor"></div>
+    </main>
+    <script type="application/json" id="editor-model"></script>
+    <script type="module" src="edit.js"></script>
+  </body>
+</html>

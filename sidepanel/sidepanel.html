@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Recipe Tabulator</title>
+    <link rel="stylesheet" href="../shared/shell.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="panel-header">
+        <img class="brand-logo" src="../icons/icon-32.png" alt="" width="26" height="26" />
+        <h1 data-i18n="sidepanelTitle"></h1>
+        <div class="panel-header-actions">
+          <button type="button" class="icon-btn" id="open-dashboard" title="Saved recipes" aria-label="Saved recipes">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="header-settings" title="Settings" aria-label="Settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="close-panel" data-i18n="sidepanelClose" title="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="panel-body">
+        <div id="page-meta" class="page-chip" hidden>
+          <span class="host" id="page-host"></span>
+          <span class="ttl" id="page-title"></span>
+        </div>
+
+        <section id="state-idle" class="panel-empty">
+          <div class="ghost-table" aria-hidden="true"><i class="a"></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <strong data-i18n="sidepanelIdleHeading"></strong>
+          <p data-i18n="sidepanelEmpty"></p>
+          <button type="button" class="primary" id="extract-idle" data-i18n="sidepanelExtract"></button>
+        </section>
+
+        <section id="state-empty" class="panel-empty" hidden>
+          <div id="empty-status" class="status" data-kind="warn" role="status">
+            <span class="status-ico" aria-hidden="true">!</span>
+            <div class="status-body">
+              <p class="status-title" data-i18n="extractEmpty"></p>
+              <p class="status-detail" data-i18n="extractEmptyHint"></p>
+            </div>
+          </div>
+          <button type="button" class="primary" id="extract-empty" data-i18n="sidepanelExtract"></button>
+        </section>
+
+        <section id="state-error" hidden>
+          <div class="status" data-kind="error" role="alert">
+            <span class="status-ico" aria-hidden="true">⚠</span>
+            <div class="status-body">
+              <p class="status-title" id="error-title" data-i18n="extractErrorGeneric"></p>
+              <p class="status-detail" id="error-message"></p>
+            </div>
+          </div>
+          <div class="actions" style="margin-top: 12px">
+            <button type="button" class="primary" id="extract-error" data-i18n="sidepanelExtract"></button>
+          </div>
+        </section>
+
+        <section id="state-picker" hidden>
+          <p class="pick-prompt" data-i18n="extractPickerPrompt"></p>
+          <div id="candidate-list" class="stack"></div>
+        </section>
+
+        <section id="state-selected" hidden>
+          <div class="result-h">
+            <p id="selected-title" class="selected-title"></p>
+            <p id="selected-preview" class="field-hint"></p>
+            <p id="selected-method" class="chip"></p>
+          </div>
+
+          <div id="provider-notice" class="status" data-kind="warn" hidden>
+            <div class="status-body">
+              <p class="status-title" data-i18n="providerNoticeTitle"></p>
+              <p class="status-detail" data-i18n="providerNoticeBody"></p>
+              <div class="status-acts">
+                <button type="button" class="primary" id="notice-accept" data-i18n="providerNoticeAccept"></button>
+                <button type="button" id="notice-local" data-i18n="providerNoticeLocal"></button>
+              </div>
+            </div>
+          </div>
+
+          <div id="llm-status" class="status" data-kind="info" hidden>
+            <span class="spinner" id="llm-spinner" hidden></span>
+            <div class="status-body">
+              <div class="status-line">
+                <p class="status-title" id="llm-status-title"></p>
+                <button type="button" id="llm-cancel" hidden data-i18n="llmCancel"></button>
+              </div>
+              <p class="status-thought" id="llm-status-thought" hidden></p>
+              <p class="status-detail" id="llm-status-detail"></p>
+              <div class="status-acts" id="llm-error-acts" hidden>
+                <button type="button" class="primary" id="llm-retry" hidden data-i18n="llmRetry"></button>
+                <button type="button" class="primary" id="pick-model" hidden data-i18n="llmPickAnotherModel"></button>
+                <button type="button" id="open-settings" hidden data-i18n="popupOpenOptions"></button>
+              </div>
+            </div>
+          </div>
+
+          <div id="llm-skeleton" class="skeleton" hidden aria-hidden="true">
+            <i class="prep"></i>
+            <i class="w80"></i>
+            <i></i>
+            <i class="w60"></i>
+            <i></i>
+            <i class="w80"></i>
+          </div>
+
+          <div id="llm-result" hidden>
+            <div class="result-h">
+              <p id="llm-result-title" class="selected-title"></p>
+              <p id="local-disclaimer" class="field-hint" hidden></p>
+              <div class="chips" id="llm-result-chips"></div>
+              <div class="legend" aria-label="Legend">
+                <span><i class="sw prep"></i> Prep</span>
+                <span><i class="sw prep"></i> Keep</span>
+                <span><i class="sw tool"></i> Tool</span>
+                <span><i class="sw step"></i> Step</span>
+                <span><i class="half"></i> Partial amount</span>
+              </div>
+              <button type="button" id="expand-table" data-i18n="expandTable"></button>
+            </div>
+            <div id="recipe-table-root" class="rt-table-root"></div>
+            <p id="save-status" class="status" hidden></p>
+          </div>
+        </section>
+      </div>
+
+      <div class="actionbar" id="actionbar" hidden>
+        <button type="button" class="primary" id="save-recipe" data-i18n="saveRecipe" hidden></button>
+        <button type="button" id="edit-recipe" data-i18n="editRecipe" hidden></button>
+        <button type="button" id="tabulate" data-i18n="llmTabulate"></button>
+        <button type="button" id="copy-table" data-i18n="copyTable" hidden></button>
+        <button type="button" class="text" id="change-selection" data-i18n="extractChangeSelection" hidden></button>
+      </div>
+
+      <div class="footline" id="footer-status" hidden></div>
+    </main>
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>

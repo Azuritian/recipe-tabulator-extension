@@ -1,0 +1,281 @@
+{
+  "version": 1,
+  "locale": "en",
+  "recipe": {
+    "title": "Beef stroganoff",
+    "sourceUrl": "https://www.bbcgoodfood.com/recipes/beef-stroganoff",
+    "servings": "4"
+  },
+  "table": {
+    "columns": [
+      {
+        "id": "c1",
+        "label": "Softened onion and garlic",
+        "ingredientRowIds": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "tools": [
+          {
+            "name": "non-stick frying pan"
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "label": "Cook mushrooms",
+        "ingredientRowIds": [
+          "r4",
+          "r5"
+        ],
+        "tools": [
+          {
+            "name": "non-stick frying pan"
+          },
+          {
+            "name": "plate"
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "label": "Coat steak",
+        "ingredientRowIds": [
+          "r6",
+          "r7"
+        ],
+        "tools": [
+          {
+            "name": "bowl"
+          }
+        ]
+      },
+      {
+        "id": "c4",
+        "label": "Sear steak",
+        "ingredientRowIds": [
+          "r7"
+        ],
+        "tools": [
+          {
+            "name": "non-stick frying pan"
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "label": "Simmer sauce",
+        "ingredientRowIds": [
+          "r1",
+          "r3",
+          "r5",
+          "r7",
+          "r8",
+          "r9",
+          "r10"
+        ],
+        "tools": [
+          {
+            "name": "non-stick frying pan"
+          },
+          {
+            "name": "bowl"
+          }
+        ]
+      },
+      {
+        "id": "c6",
+        "label": "Garnish and serve",
+        "ingredientRowIds": [
+          "r11"
+        ],
+        "tools": []
+      }
+    ],
+    "rows": [
+      {
+        "id": "r1",
+        "kind": "ingredient",
+        "label": "1 tbsp olive oil",
+        "shortName": "olive oil",
+        "totalAmount": {
+          "value": 1,
+          "unit": "tbsp",
+          "display": "1 tbsp"
+        },
+        "cells": [
+          {
+            "columnId": "c1",
+            "display": "1 tbsp"
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "kind": "ingredient",
+        "label": "1 onion sliced",
+        "shortName": "onion",
+        "totalAmount": {
+          "display": "1"
+        },
+        "cells": [
+          {
+            "columnId": "c1",
+            "display": "1"
+          }
+        ]
+      },
+      {
+        "id": "r3",
+        "kind": "ingredient",
+        "label": "1 clove of garlic",
+        "shortName": "garlic",
+        "totalAmount": {
+          "value": 1,
+          "display": "1 clove"
+        },
+        "cells": [
+          {
+            "columnId": "c1",
+            "display": "1 clove"
+          }
+        ]
+      },
+      {
+        "id": "r4",
+        "kind": "ingredient",
+        "label": "1 tbsp butter",
+        "shortName": "butter",
+        "totalAmount": {
+          "value": 1,
+          "unit": "tbsp",
+          "display": "1 tbsp"
+        },
+        "cells": [
+          {
+            "columnId": "c2",
+            "display": "1 tbsp"
+          }
+        ]
+      },
+      {
+        "id": "r5",
+        "kind": "ingredient",
+        "label": "250g/9oz mushrooms sliced",
+        "shortName": "mushrooms",
+        "totalAmount": {
+          "value": 250,
+          "unit": "g",
+          "display": "250g/9oz"
+        },
+        "cells": [
+          {
+            "columnId": "c2",
+            "display": "250g"
+          }
+        ]
+      },
+      {
+        "id": "r6",
+        "kind": "ingredient",
+        "label": "1 tbsp plain flour",
+        "shortName": "flour",
+        "totalAmount": {
+          "value": 1,
+          "unit": "tbsp",
+          "display": "1 tbsp"
+        },
+        "cells": [
+          {
+            "columnId": "c3",
+            "display": "1 tbsp"
+          }
+        ]
+      },
+      {
+        "id": "r7",
+        "kind": "ingredient",
+        "label": "500g/1lb 2oz fillet steak sliced",
+        "shortName": "steak",
+        "totalAmount": {
+          "value": 500,
+          "unit": "g",
+          "display": "500g/1lb 2oz"
+        },
+        "cells": [
+          {
+            "columnId": "c3",
+            "display": "500g"
+          }
+        ]
+      },
+      {
+        "id": "r8",
+        "kind": "ingredient",
+        "label": "150g/5oz crème fraîche",
+        "shortName": "crème fraîche",
+        "totalAmount": {
+          "value": 150,
+          "unit": "g",
+          "display": "150g/5oz"
+        },
+        "cells": [
+          {
+            "columnId": "c5",
+            "display": "150g"
+          }
+        ]
+      },
+      {
+        "id": "r9",
+        "kind": "ingredient",
+        "label": "1 tsp English mustard",
+        "shortName": "mustard",
+        "totalAmount": {
+          "value": 1,
+          "unit": "tsp",
+          "display": "1 tsp"
+        },
+        "cells": [
+          {
+            "columnId": "c5",
+            "display": "1 tsp"
+          }
+        ]
+      },
+      {
+        "id": "r10",
+        "kind": "ingredient",
+        "label": "100ml/3½fl oz beef stock",
+        "shortName": "beef stock",
+        "totalAmount": {
+          "value": 100,
+          "unit": "ml",
+          "display": "100ml/3½fl oz"
+        },
+        "cells": [
+          {
+            "columnId": "c5",
+            "display": "100ml"
+          }
+        ]
+      },
+      {
+        "id": "r11",
+        "kind": "ingredient",
+        "label": "½ small pack of parsley chopped",
+        "shortName": "parsley",
+        "totalAmount": {
+          "display": "½ small pack"
+        },
+        "cells": [
+          {
+            "columnId": "c6",
+            "display": "½ small pack"
+          }
+        ]
+      }
+    ]
+  }
+}

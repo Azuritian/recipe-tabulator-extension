@@ -1,0 +1,17 @@
+{
+  "name": "recipe-tabulator-extension",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome extension: extract recipes into tabular cooking notation (BYOK LLM).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0"
+  }
+}

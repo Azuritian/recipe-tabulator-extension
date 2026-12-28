@@ -1,0 +1,601 @@
+{
+  "source": "https://www.cookingforengineers.com/recipe/227/Ratatouille",
+  "title": "Ratatouille",
+  "note": "Derived by tools from the CFE HTML table. Prep cells (column 1, rowspan 1) are folded into the ingredient label. expectedSteps = the CFE step cells (rows are 0-based ingredient-row indexes). expectedGaps = idle stretches in step-column coordinates (colStart/colEnd are 0-based step indexes; CFE prep column dropped): one cell per stretch, identical stretches on adjacent rows merged by rowspan, no right border so it opens into the step named in opensInto.",
+  "table": {
+    "columns": [
+      {
+        "id": "s1",
+        "label": "saute until aromatic over medium heat (1 min)",
+        "index": 0
+      },
+      {
+        "id": "s2",
+        "label": "saute until translucent (4-5 min)",
+        "index": 1
+      },
+      {
+        "id": "s3",
+        "label": "mix in and cook until color deepens (1 min)",
+        "index": 2
+      },
+      {
+        "id": "s4",
+        "label": "deglaze pan",
+        "index": 3
+      },
+      {
+        "id": "s5",
+        "label": "simmer, stirring often until vegetables are tender (10-12 min)",
+        "index": 4
+      },
+      {
+        "id": "s6",
+        "label": "stir in and heat until warm (1 min)",
+        "index": 5
+      },
+      {
+        "id": "s7",
+        "label": "stir in and take off heat",
+        "index": 6
+      },
+      {
+        "id": "s8",
+        "label": "season to taste",
+        "index": 7
+      }
+    ],
+    "rows": [
+      {
+        "id": "ing_1",
+        "kind": "ingredient",
+        "label": "olive oil",
+        "totalAmount": {
+          "display": "2 Tbs."
+        },
+        "cells": [
+          {
+            "columnId": "s1",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s2",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s3",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s4",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s5",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s6",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s7",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s8",
+            "display": "",
+            "amount": {}
+          }
+        ]
+      },
+      {
+        "id": "ing_2",
+        "kind": "ingredient",
+        "label": "garlic, mince",
+        "totalAmount": {
+          "display": "6 cloves"
+        },
+        "cells": [
+          {
+            "columnId": "s1",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s2",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s3",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s4",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s5",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s6",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s7",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s8",
+            "display": "",
+            "amount": {}
+          }
+        ]
+      },
+      {
+        "id": "ing_3",
+        "kind": "ingredient",
+        "label": "onion, dice",
+        "totalAmount": {
+          "display": "1 medium (200 g)"
+        },
+        "cells": [
+          {
+            "columnId": "s2",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s3",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s4",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s5",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s6",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s7",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s8",
+            "display": "",
+            "amount": {}
+          }
+        ]
+      },
+      {
+        "id": "ing_4",
+        "kind": "ingredient",
+        "label": "tomato paste",
+        "totalAmount": {
+          "display": "1 Tbs. (16 g)"
+        },
+        "cells": [
+          {
+            "columnId": "s3",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s4",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s5",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s6",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s7",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s8",
+            "display": "",
+            "amount": {}
+          }
+        ]
+      },
+      {
+        "id": "ing_5",
+        "kind": "ingredient",
+        "label": "chicken or vegetable stock",
+        "totalAmount": {
+          "display": "3/4 cup (180 mL)"
+        },
+        "cells": [
+          {
+            "columnId": "s4",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s5",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s6",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s7",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s8",
+            "display": "",
+            "amount": {}
+          }
+        ]
+      },
+      {
+        "id": "ing_6",
+        "kind": "ingredient",
+        "label": "eggplant, dice",
+        "totalAmount": {
+          "display": "1 large (450 g)"
+        },
+        "cells": [
+          {
+            "columnId": "s5",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s6",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s7",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s8",
+            "display": "",
+            "amount": {}
+          }
+        ]
+      },
+      {
+        "id": "ing_7",
+        "kind": "ingredient",
+        "label": "zucchini, quarter & slice",
+        "totalAmount": {
+          "display": "1 medium (140 g)"
+        },
+        "cells": [
+          {
+            "columnId": "s5",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s6",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s7",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s8",
+            "display": "",
+            "amount": {}
+          }
+        ]
+      },
+      {
+        "id": "ing_8",
+        "kind": "ingredient",
+        "label": "brown mushrooms (cremini), quarter",
+        "totalAmount": {
+          "display": "5 medium (100 g)"
+        },
+        "cells": [
+          {
+            "columnId": "s5",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s6",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s7",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s8",
+            "display": "",
+            "amount": {}
+          }
+        ]
+      },
+      {
+        "id": "ing_9",
+        "kind": "ingredient",
+        "label": "green bell pepper, dice",
+        "totalAmount": {
+          "display": "1 medium (150 g)"
+        },
+        "cells": [
+          {
+            "columnId": "s5",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s6",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s7",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s8",
+            "display": "",
+            "amount": {}
+          }
+        ]
+      },
+      {
+        "id": "ing_10",
+        "kind": "ingredient",
+        "label": "can diced tomatoes, drain",
+        "totalAmount": {
+          "display": "14-1/2 oz. (411 g)"
+        },
+        "cells": [
+          {
+            "columnId": "s6",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s7",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s8",
+            "display": "",
+            "amount": {}
+          }
+        ]
+      },
+      {
+        "id": "ing_11",
+        "kind": "ingredient",
+        "label": "parsley, chop",
+        "totalAmount": {
+          "display": "5 sprigs Italian (flat-leaf)"
+        },
+        "cells": [
+          {
+            "columnId": "s7",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s8",
+            "display": "",
+            "amount": {}
+          }
+        ]
+      },
+      {
+        "id": "ing_12",
+        "kind": "ingredient",
+        "label": "Basil, chop",
+        "totalAmount": {
+          "display": "4 sprigs"
+        },
+        "cells": [
+          {
+            "columnId": "s7",
+            "display": "",
+            "amount": {}
+          },
+          {
+            "columnId": "s8",
+            "display": "",
+            "amount": {}
+          }
+        ]
+      },
+      {
+        "id": "ing_13",
+        "kind": "ingredient",
+        "label": "& pepper",
+        "totalAmount": {
+          "display": "salt"
+        },
+        "cells": [
+          {
+            "columnId": "s8",
+            "display": "",
+            "amount": {}
+          }
+        ]
+      }
+    ]
+  },
+  "expectedSteps": [
+    {
+      "columnId": "s1",
+      "label": "saute until aromatic over medium heat (1 min)",
+      "rowStart": 0,
+      "rowEnd": 1,
+      "cfeColumn": 2
+    },
+    {
+      "columnId": "s2",
+      "label": "saute until translucent (4-5 min)",
+      "rowStart": 0,
+      "rowEnd": 2,
+      "cfeColumn": 3
+    },
+    {
+      "columnId": "s3",
+      "label": "mix in and cook until color deepens (1 min)",
+      "rowStart": 0,
+      "rowEnd": 3,
+      "cfeColumn": 4
+    },
+    {
+      "columnId": "s4",
+      "label": "deglaze pan",
+      "rowStart": 0,
+      "rowEnd": 4,
+      "cfeColumn": 5
+    },
+    {
+      "columnId": "s5",
+      "label": "simmer, stirring often until vegetables are tender (10-12 min)",
+      "rowStart": 0,
+      "rowEnd": 8,
+      "cfeColumn": 6
+    },
+    {
+      "columnId": "s6",
+      "label": "stir in and heat until warm (1 min)",
+      "rowStart": 0,
+      "rowEnd": 9,
+      "cfeColumn": 7
+    },
+    {
+      "columnId": "s7",
+      "label": "stir in and take off heat",
+      "rowStart": 0,
+      "rowEnd": 11,
+      "cfeColumn": 8
+    },
+    {
+      "columnId": "s8",
+      "label": "season to taste",
+      "rowStart": 0,
+      "rowEnd": 12,
+      "cfeColumn": 9
+    }
+  ],
+  "expectedGaps": [
+    {
+      "rowStart": 2,
+      "rowEnd": 2,
+      "colStart": 0,
+      "colEnd": 0,
+      "rowspan": 1,
+      "colspan": 1,
+      "opensInto": "s2",
+      "rightOpen": true
+    },
+    {
+      "rowStart": 3,
+      "rowEnd": 3,
+      "colStart": 0,
+      "colEnd": 1,
+      "rowspan": 1,
+      "colspan": 2,
+      "opensInto": "s3",
+      "rightOpen": true
+    },
+    {
+      "rowStart": 4,
+      "rowEnd": 4,
+      "colStart": 0,
+      "colEnd": 2,
+      "rowspan": 1,
+      "colspan": 3,
+      "opensInto": "s4",
+      "rightOpen": true
+    },
+    {
+      "rowStart": 5,
+      "rowEnd": 8,
+      "colStart": 0,
+      "colEnd": 3,
+      "rowspan": 4,
+      "colspan": 4,
+      "opensInto": "s5",
+      "rightOpen": true
+    },
+    {
+      "rowStart": 9,
+      "rowEnd": 9,
+      "colStart": 0,
+      "colEnd": 4,
+      "rowspan": 1,
+      "colspan": 5,
+      "opensInto": "s6",
+      "rightOpen": true
+    },
+    {
+      "rowStart": 10,
+      "rowEnd": 11,
+      "colStart": 0,
+      "colEnd": 5,
+      "rowspan": 2,
+      "colspan": 6,
+      "opensInto": "s7",
+      "rightOpen": true
+    },
+    {
+      "rowStart": 12,
+      "rowEnd": 12,
+      "colStart": 0,
+      "colEnd": 6,
+      "rowspan": 1,
+      "colspan": 7,
+      "opensInto": "s8",
+      "rightOpen": true
+    }
+  ]
+}

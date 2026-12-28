@@ -1,0 +1,51 @@
+# Minimal CI: unit tests + secret scan.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# pull-requests:read — gitleaks-action lists PR commits (least privilege; no write).
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: npm test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install dependencies
+        run: npm install
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Install headed-test fonts and pointer tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-core xdotool
+      - name: Run tests
+        # Headed editor tests use an 1800x1100 viewport and park the X pointer at 1910,1190.
+        run: xvfb-run --auto-servernum --server-args="-screen 0 1920x1200x24" npm test
+
+  gitleaks:
+    name: gitleaks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      # Official action; personal-account repos do not need GITLEAKS_LICENSE.
+      - uses: gitleaks/gitleaks-action@v2.3.9
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: "false"
+          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: "false"

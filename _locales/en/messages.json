@@ -1,0 +1,970 @@
+{
+  "extName": {
+    "message": "Recipe Tabulator",
+    "description": "Extension name shown in the toolbar and store listing."
+  },
+  "extDescription": {
+    "message": "Extract a recipe from the current page and turn it into tabular cooking notation, on this device or with your own LLM API key.",
+    "description": "Short extension description (manifest, ≤132 chars preferred)."
+  },
+  "popupExtract": {
+    "message": "Extract recipe",
+    "description": "Primary popup action."
+  },
+  "popupOpenSidePanel": {
+    "message": "Open side panel",
+    "description": "Opens the working results panel."
+  },
+  "popupOpenDashboard": {
+    "message": "Open dashboard",
+    "description": "Opens the saved-recipes dashboard in a new tab."
+  },
+  "popupOpenOptions": {
+    "message": "Settings",
+    "description": "Opens the options page."
+  },
+  "popupPhase2Note": {
+    "message": "Extract from the active tab. The side panel picks a recipe when needed, then builds the table. Enable a sample response in Settings to troubleshoot without your LLM.",
+    "description": "Legacy popup status copy."
+  },
+  "popupPhaseNote": {
+    "message": "Extract from the active tab. The side panel picks a recipe when needed, then builds the table. Enable a sample response in Settings to troubleshoot without your LLM.",
+    "description": "Status shown in the popup."
+  },
+  "sidepanelClose": {
+    "message": "Close",
+    "description": "Side panel close button label."
+  },
+  "llmRetabulate": {
+    "message": "Re-tabulate",
+    "description": "Side panel button after a prior tabulation attempt."
+  },
+  "llmTableLabel": {
+    "message": "Tabular notation:",
+    "description": "Label above the rendered recipe table."
+  },
+  "optionsTroubleshootLegend": {
+    "message": "Troubleshooting",
+    "description": "Settings fieldset for built-in sample response."
+  },
+  "optionsUseSampleRecipe": {
+    "message": "Use sample recipe response (skip your LLM)",
+    "description": "Checkbox to enable built-in sample tabulation."
+  },
+  "optionsUseSampleRecipeHint": {
+    "message": "Runs a built-in sample so you can tell whether a problem is Recipe Tabulator or your LLM. Turn off and save your API key for real recipes.",
+    "description": "Help text for sample recipe checkbox."
+  },
+  "llmTabulate": {
+    "message": "Tabulate recipe",
+    "description": "Side panel button to run LLM pipeline."
+  },
+  "llmStatusLoading": {
+    "message": "Tabulating…",
+    "description": "Loading state while LLM runs."
+  },
+  "llmStatusThinking": {
+    "message": "$PROVIDER$ is thinking… $TIME$",
+    "description": "Status while only reasoning text has arrived.",
+    "placeholders": {
+      "PROVIDER": { "content": "$1", "example": "Grok" },
+      "TIME": { "content": "$2", "example": "0:12" }
+    }
+  },
+  "llmStatusWriting": {
+    "message": "Writing the table… $TIME$",
+    "description": "Status once answer text starts.",
+    "placeholders": {
+      "TIME": { "content": "$1", "example": "1:05" }
+    }
+  },
+  "llmCancel": {
+    "message": "Cancel",
+    "description": "Abort the in-flight tabulation."
+  },
+  "llmRetry": {
+    "message": "Retry",
+    "description": "Manual retry after a failed tabulation."
+  },
+  "llmStatusRetrying": {
+    "message": "The model is busy ($ATTEMPT$/$MAX$)",
+    "description": "Unused. Generation is not retried automatically.",
+    "placeholders": {
+      "ATTEMPT": { "content": "$1", "example": "2" },
+      "MAX": { "content": "$2", "example": "3" }
+    }
+  },
+  "llmStatusRepairing": {
+    "message": "Fixing validation errors…",
+    "description": "Shown during the one repair retry after schema validation fails."
+  },
+  "llmErrorMissingKey": {
+    "message": "No API key saved. Add one in Settings, or enable the sample recipe response.",
+    "description": "missing_key error."
+  },
+  "llmErrorMissingModel": {
+    "message": "No model selected. Open Settings, verify your API key, and pick a model.",
+    "description": "missing_model error."
+  },
+  "llmErrorModelNotFound": {
+    "message": "The saved model is no longer available. Open Settings and pick a model from your account’s list.",
+    "description": "model_not_found / HTTP 404 for the stored model id."
+  },
+  "llmErrorApiFailure": {
+    "message": "API failure: $DETAIL$",
+    "description": "api_failure error.",
+    "placeholders": {
+      "DETAIL": { "content": "$1", "example": "quota exceeded" }
+    }
+  },
+  "llmErrorTimeout": {
+    "message": "The provider went quiet for 60 seconds. Use Retry to try again.",
+    "description": "No stream event arrived for 60 seconds."
+  },
+  "llmStatusRetryingSlow": {
+    "message": "Still working ($ATTEMPT$/$MAX$)",
+    "description": "Shown while retrying after a per-attempt timeout.",
+    "placeholders": {
+      "ATTEMPT": { "content": "$1", "example": "2" },
+      "MAX": { "content": "$2", "example": "3" }
+    }
+  },
+  "llmErrorInvalidJson": {
+    "message": "Model returned invalid data: $DETAIL$",
+    "description": "invalid_json / validation error.",
+    "placeholders": {
+      "DETAIL": { "content": "$1", "example": "amount_sum_mismatch" }
+    }
+  },
+  "llmErrorNoRecipe": {
+    "message": "The model did not find a recipe in the selected content.",
+    "description": "no_recipe error."
+  },
+  "llmErrorProvider": {
+    "message": "That provider is not available.",
+    "description": "provider_unavailable error."
+  },
+  "llmErrorGeneric": {
+    "message": "Tabulation failed: $DETAIL$",
+    "description": "Generic LLM error.",
+    "placeholders": {
+      "DETAIL": { "content": "$1", "example": "unknown_error" }
+    }
+  },
+  "llmResultMetaSample": {
+    "message": "Sample response validated: $COLS$ steps × $ROWS$ ingredient/tool rows.",
+    "description": "Success meta for sample/troubleshooting mode.",
+    "placeholders": {
+      "COLS": { "content": "$1", "example": "3" },
+      "ROWS": { "content": "$2", "example": "4" }
+    }
+  },
+  "llmResultMetaDims": {
+    "message": "$STEPS$ steps × $ROWS$ rows",
+    "description": "Compact dimensions chip.",
+    "placeholders": {
+      "STEPS": { "content": "$1", "example": "9" },
+      "ROWS": { "content": "$2", "example": "17" }
+    }
+  },
+  "llmResultMetaLive": {
+    "message": "Validated model response: $COLS$ steps × $ROWS$ ingredient/tool rows.",
+    "description": "Success meta for live mode.",
+    "placeholders": {
+      "COLS": { "content": "$1", "example": "3" },
+      "ROWS": { "content": "$2", "example": "4" }
+    }
+  },
+  "llmSampleBanner": {
+    "message": "Sample response (not from your LLM) — useful for checking the extension.",
+    "description": "Banner above a sample-mode table."
+  },
+  "llmPhase3Next": {
+    "message": "Tabular notation for this recipe:",
+    "description": "Legacy label above the rendered recipe table."
+  },
+  "extractPhase2Next": {
+    "message": "Selected. Tabulation starts automatically.",
+    "description": "Legacy copy for selected candidate state."
+  },
+  "popupStatusExtracting": {
+    "message": "Extracting…",
+    "description": "Popup status while scraping the active tab."
+  },
+  "popupErrorNoTab": {
+    "message": "No active tab found.",
+    "description": "Popup error when tabs.query returns nothing."
+  },
+  "popupErrorExtract": {
+    "message": "Could not extract: $DETAIL$",
+    "description": "Popup extraction failure.",
+    "placeholders": {
+      "DETAIL": {
+        "content": "$1",
+        "example": "scrape_failed"
+      }
+    }
+  },
+  "sidepanelTitle": {
+    "message": "Recipe Tabulator",
+    "description": "Side panel heading."
+  },
+  "sidepanelEmpty": {
+    "message": "Extract a recipe from the popup to see it here.",
+    "description": "Side panel idle state before any extraction."
+  },
+  "extractEmpty": {
+    "message": "No recipe found on this page.",
+    "description": "Side panel empty extraction result."
+  },
+  "extractErrorRestricted": {
+    "message": "Cannot extract from this page.",
+    "description": "Shown for chrome:// and similar restricted URLs."
+  },
+  "extractErrorGeneric": {
+    "message": "Something went wrong while loading the extraction.",
+    "description": "Generic side panel error."
+  },
+  "extractPickerPrompt": {
+    "message": "Multiple recipes found. Choose one:",
+    "description": "Prompt above the candidate picker."
+  },
+  "extractMethodJsonLd": {
+    "message": "Source: schema.org Recipe (JSON-LD)",
+    "description": "Candidate method label."
+  },
+  "extractMethodVisibleText": {
+    "message": "Source: visible page text",
+    "description": "Candidate method label."
+  },
+  "extractMethodMicrodata": {
+    "message": "Source: schema.org Recipe (microdata)",
+    "description": "Candidate method label for microdata."
+  },
+  "extractMethodDom": {
+    "message": "Source: ingredient and step lists",
+    "description": "Candidate method label for heading lists."
+  },
+  "extractMethodSample": {
+    "message": "Source: built-in sample recipe",
+    "description": "Method label when the tabulated result is the built-in sample (not the host page)."
+  },
+  "extractNoPreview": {
+    "message": "No preview available.",
+    "description": "Fallback when candidate has no preview text."
+  },
+  "extractChangeSelection": {
+    "message": "Choose a different recipe",
+    "description": "Button to return to the multi-recipe picker."
+  },
+  "dashboardTitle": {
+    "message": "Recipe Tabulator",
+    "description": "Dashboard page title."
+  },
+  "dashboardHeading": {
+    "message": "Saved recipes",
+    "description": "Dashboard main heading."
+  },
+  "dashboardEmpty": {
+    "message": "No saved recipes yet. Extract and save a recipe to see it here.",
+    "description": "Dashboard empty library state."
+  },
+  "dashboardBackToList": {
+    "message": "Back to library",
+    "description": "Return from a saved recipe detail view."
+  },
+  "dashboardDelete": {
+    "message": "Delete",
+    "description": "Delete a saved recipe."
+  },
+  "dashboardDeleteConfirm": {
+    "message": "Delete “$NAME$” from this device?",
+    "description": "Confirm deleting a saved recipe.",
+    "placeholders": {
+      "NAME": { "content": "$1", "example": "Skillet Eggs" }
+    }
+  },
+  "dashboardRecipeMeta": {
+    "message": "Saved $WHEN$ · $URL$",
+    "description": "Saved recipe metadata line with source URL.",
+    "placeholders": {
+      "WHEN": { "content": "$1", "example": "11/2/2026, 1:00:00 PM" },
+      "URL": { "content": "$2", "example": "https://example.test/recipe" }
+    }
+  },
+  "dashboardRecipeMetaNoUrl": {
+    "message": "Saved $WHEN$",
+    "description": "Saved recipe metadata without a source URL.",
+    "placeholders": {
+      "WHEN": { "content": "$1", "example": "11/2/2026, 1:00:00 PM" }
+    }
+  },
+  "dashboardQuotaWarning": {
+    "message": "Extension storage is about $PCT$% full. Delete unused recipes to free space.",
+    "description": "Soft quota warning on the dashboard.",
+    "placeholders": {
+      "PCT": { "content": "$1", "example": "82" }
+    }
+  },
+  "expandTable": {
+    "message": "Expand",
+    "description": "Opens the recipe table over the current page."
+  },
+  "overlayFallback": {
+    "message": "This page can't show the full table. Opened it in your saved recipes.",
+    "description": "Shown when the page overlay cannot be injected."
+  },
+  "savedState": {
+    "message": "Saved",
+    "description": "Auto-save confirmation."
+  },
+  "savedNeedsLook": {
+    "message": "Saved · needs a look",
+    "description": "Auto-save confirmation when the table still needs review."
+  },
+  "saveRecipe": {
+    "message": "Save recipe",
+    "description": "Side panel button to persist the tabulated recipe."
+  },
+  "saveRecipeSaving": {
+    "message": "Saving…",
+    "description": "Status while saving a recipe."
+  },
+  "saveRecipeOk": {
+    "message": "Saved “$NAME$” to this device.",
+    "description": "Success after saving a recipe.",
+    "placeholders": {
+      "NAME": { "content": "$1", "example": "Skillet Eggs" }
+    }
+  },
+  "saveRecipeOkQuota": {
+    "message": "Saved “$NAME$”. Storage is about $PCT$% full.",
+    "description": "Success after save when near quota.",
+    "placeholders": {
+      "NAME": { "content": "$1", "example": "Skillet Eggs" },
+      "PCT": { "content": "$2", "example": "85" }
+    }
+  },
+  "saveRecipeError": {
+    "message": "Could not save: $DETAIL$",
+    "description": "Save failure.",
+    "placeholders": {
+      "DETAIL": { "content": "$1", "example": "missing_name" }
+    }
+  },
+  "saveRecipeUntitled": {
+    "message": "Untitled recipe",
+    "description": "Fallback name when saving without a title."
+  },
+  "dashboardPrivacyLink": {
+    "message": "Privacy policy",
+    "description": "Link to in-extension privacy page."
+  },
+  "dashboardOpenSettings": {
+    "message": "Settings",
+    "description": "Dashboard link to options."
+  },
+  "optionsTitle": {
+    "message": "Recipe Tabulator settings",
+    "description": "Options page title."
+  },
+  "optionsHeading": {
+    "message": "Settings",
+    "description": "Options page heading."
+  },
+  "optionsIntro": {
+    "message": "Bring your own key for Google Gemini or xAI Grok. Each provider’s key stays in chrome.storage.local on this device and is never sent to the extension developer.",
+    "description": "Options page intro copy."
+  },
+  "optionsProviderLabel": {
+    "message": "Provider",
+    "description": "LLM provider field label."
+  },
+  "optionsComingSoon": {
+    "message": "Coming soon",
+    "description": "Disabled provider suffix."
+  },
+  "optionsGeminiKeyHelp": {
+    "message": "Create a Gemini API key in ",
+    "description": "Lead-in before the Google AI Studio link."
+  },
+  "optionsGeminiConsoleLink": {
+    "message": "Google AI Studio",
+    "description": "Link text for the Gemini API key page."
+  },
+  "optionsXaiKeyHelp": {
+    "message": "A Grok, X, or SuperGrok subscription is not xAI API access. Create an API key in the ",
+    "description": "Explains that a consumer Grok subscription is not an API key."
+  },
+  "optionsXaiConsoleLink": {
+    "message": "xAI developer console",
+    "description": "Link text for https://console.x.ai/."
+  },
+  "optionsXaiBillingHelp": {
+    "message": " API use may be billed by xAI.",
+    "description": "Billing notice after the xAI console link."
+  },
+  "optionsModelOverrideLabel": {
+    "message": "Model override",
+    "description": "Free-text model id label."
+  },
+  "optionsModelOverridePlaceholder": {
+    "message": "Optional model id",
+    "description": "Placeholder for the model override field."
+  },
+  "optionsModelOverrideHint": {
+    "message": "If this is not empty, it is sent instead of the dropdown. Use it for a model id that is not listed yet.",
+    "description": "Help for the free-text model override."
+  },
+  "optionsReasoningLabel": {
+    "message": "Reasoning",
+    "description": "Per-provider reasoning effort label."
+  },
+  "optionsReasoningDefault": {
+    "message": "Provider default (recommended)",
+    "description": "Send no reasoning override."
+  },
+  "optionsReasoningLow": {
+    "message": "Low",
+    "description": "Low reasoning effort."
+  },
+  "optionsReasoningMedium": {
+    "message": "Medium",
+    "description": "Medium reasoning effort."
+  },
+  "optionsReasoningHigh": {
+    "message": "High",
+    "description": "High reasoning effort."
+  },
+  "optionsReasoningHint": {
+    "message": "Provider default sends nothing extra. Low, Medium, or High is sent as xAI reasoning effort or Gemini thinking level. If the model rejects it, switch back to Provider default. There is no automatic retry.",
+    "description": "Help for the reasoning setting."
+  },
+  "optionsApiKeyLabel": {
+    "message": "API key",
+    "description": "API key field label."
+  },
+  "optionsApiKeyPlaceholder": {
+    "message": "Paste API key to set or replace",
+    "description": "API key input placeholder."
+  },
+  "optionsApiKeySavedHint": {
+    "message": "Saved key ending in $LAST4$. Leave blank to keep it.",
+    "description": "Shown when a key is already stored.",
+    "placeholders": {
+      "LAST4": {
+        "content": "$1",
+        "example": "Ab12"
+      }
+    }
+  },
+  "optionsApiKeyMissingHint": {
+    "message": "No key saved yet.",
+    "description": "Shown when no API key is stored."
+  },
+  "optionsModelLabel": {
+    "message": "Model",
+    "description": "Model dropdown label."
+  },
+  "optionsModelNeedsKey": {
+    "message": "Verify an API key to load models",
+    "description": "Placeholder option until listModels succeeds."
+  },
+  "optionsRefreshModels": {
+    "message": "Refresh models",
+    "description": "Button to re-fetch model list."
+  },
+  "optionsModelsFetchedHint": {
+    "message": "Models refreshed $WHEN$.",
+    "description": "Timestamp for last successful model list.",
+    "placeholders": {
+      "WHEN": {
+        "content": "$1",
+        "example": "10/29/2026, 12:00:00 PM"
+      }
+    }
+  },
+  "optionsModelsNeedKeyHint": {
+    "message": "Save a valid API key to load the models available on your account. The model picker stays disabled until the key is verified.",
+    "description": "Hint when no verified model list is available."
+  },
+  "optionsTextCapLegend": {
+    "message": "Extraction text cap",
+    "description": "Text cap fieldset legend."
+  },
+  "optionsTextCapEnable": {
+    "message": "Limit extracted page text sent to the model",
+    "description": "Checkbox to enable text cap."
+  },
+  "optionsTextCapHint": {
+    "message": "Default is no limit (subject to the provider’s own limits). When enabled, longer extracts are truncated.",
+    "description": "Text cap help text."
+  },
+  "optionsSave": {
+    "message": "Save settings",
+    "description": "Primary save button."
+  },
+  "optionsStatusSaving": {
+    "message": "Saving…",
+    "description": "Status while saving."
+  },
+  "optionsStatusRefreshing": {
+    "message": "Refreshing models…",
+    "description": "Status while listing models."
+  },
+  "optionsStatusSaved": {
+    "message": "Settings saved. Effective model: $MODEL$.",
+    "description": "Success after save.",
+    "placeholders": {
+      "MODEL": {
+        "content": "$1",
+        "example": "gemini-2.0-flash"
+      }
+    }
+  },
+  "optionsStatusSavedNoModel": {
+    "message": "Settings saved. Pick a model after verifying your API key.",
+    "description": "Success after save when no model id is selected yet."
+  },
+  "optionsStatusSavedSampleOffNoKey": {
+    "message": "Sample mode off and saved. Add and verify an API key to tabulate live recipes.",
+    "description": "Success after turning off sample recipe mode without an API key yet."
+  },
+  "optionsStatusModelsOk": {
+    "message": "Model list updated from your provider account.",
+    "description": "Success after refresh models."
+  },
+  "optionsErrorMissingKey": {
+    "message": "Enter an API key (or save one first).",
+    "description": "Missing key error."
+  },
+  "optionsErrorKeyInvalid": {
+    "message": "Key validation failed: $DETAIL$. Nothing was saved.",
+    "description": "Invalid key on save.",
+    "placeholders": {
+      "DETAIL": {
+        "content": "$1",
+        "example": "API key not valid"
+      }
+    }
+  },
+  "optionsErrorModels": {
+    "message": "Could not list models: $DETAIL$",
+    "description": "Model list failure.",
+    "placeholders": {
+      "DETAIL": {
+        "content": "$1",
+        "example": "network_error"
+      }
+    }
+  },
+  "optionsErrorProvider": {
+    "message": "That provider is not available yet.",
+    "description": "Disabled provider selected."
+  },
+  "optionsErrorLoad": {
+    "message": "Could not load settings.",
+    "description": "Storage read failure."
+  },
+  "optionsProviderKeySection": {
+    "message": "Provider & key",
+    "description": "Settings card title for provider and API key."
+  },
+  "optionsAdvancedSection": {
+    "message": "Advanced",
+    "description": "Settings card title for advanced options."
+  },
+  "optionsVerifyKey": {
+    "message": "Verify & save key",
+    "description": "Button to validate and persist a typed API key."
+  },
+  "optionsReplaceKey": {
+    "message": "Replace key",
+    "description": "Verify button label when a key is already saved."
+  },
+  "optionsKeyVerified": {
+    "message": "Verified",
+    "description": "Badge when API key has a verified model list."
+  },
+  "optionsKeyNotVerified": {
+    "message": "Not verified",
+    "description": "Badge when API key is missing or unverified."
+  },
+  "optionsShowToolsInSteps": {
+    "message": "Show tools inside steps",
+    "description": "Display-only checkbox: tool pills in first-use steps."
+  },
+  "optionsShowToolsInStepsHint": {
+    "message": "Shows each step's tools as pills inside that step. Turn off to list tools as rows at first use.",
+    "description": "Help text for show-tools-in-steps."
+  },
+  "sidepanelExtract": {
+    "message": "Extract recipe from this page",
+    "description": "Side panel primary extract button."
+  },
+  "sidepanelIdleHeading": {
+    "message": "No recipe yet",
+    "description": "Idle empty-state heading in the side panel."
+  },
+  "sidepanelFooterVerified": {
+    "message": "$PROVIDER$ · $MODEL$ · Key verified",
+    "description": "Footer status when a key is verified.",
+    "placeholders": {
+      "PROVIDER": { "content": "$1", "example": "gemini" },
+      "MODEL": { "content": "$2", "example": "gemini-flash-latest" }
+    }
+  },
+  "sidepanelFooterUnverified": {
+    "message": "$PROVIDER$ · $MODEL$",
+    "description": "Footer status without a verified key.",
+    "placeholders": {
+      "PROVIDER": { "content": "$1", "example": "gemini" },
+      "MODEL": { "content": "$2", "example": "—" }
+    }
+  },
+  "extractEmptyHint": {
+    "message": "Try a page with a single recipe, or open the recipe itself.",
+    "description": "Hint under the empty-extraction message."
+  },
+  "llmValidatedChip": {
+    "message": "Validated",
+    "description": "Chip shown when a tabulated recipe passed schema validation."
+  },
+  "llmNeedsReviewChip": {
+    "message": "Needs a look",
+    "description": "Chip shown when a table is drawn even though validation found a problem. Save stays off."
+  },
+  "llmServingsChip": {
+    "message": "Makes $SERVINGS$",
+    "description": "Servings chip from recipe.servings.",
+    "placeholders": {
+      "SERVINGS": { "content": "$1", "example": "48 cookies" }
+    }
+  },
+  "llmPickAnotherModel": {
+    "message": "Pick another model",
+    "description": "Quota / model error CTA opening Settings."
+  },
+  "llmStatusRetryHint": {
+    "message": "Hang tight — your recipe stays selected.",
+    "description": "Secondary line under retry status."
+  },
+  "llmErrorTitleKey": {
+    "message": "API key needed",
+    "description": "Error card title for missing key."
+  },
+  "llmErrorTitleModel": {
+    "message": "Model needed",
+    "description": "Error card title for missing/invalid model."
+  },
+  "llmErrorTitleTimeout": {
+    "message": "Timed out",
+    "description": "Error card title for request timeouts."
+  },
+  "llmErrorTitleQuota": {
+    "message": "Daily limit reached",
+    "description": "Error card title for quota / rate-limit failures."
+  },
+  "llmErrorTitleApi": {
+    "message": "API failure",
+    "description": "Generic API error card title."
+  },
+  "llmErrorTitleBusy": {
+    "message": "Try again later",
+    "description": "Error card title when 429/503 retries are exhausted (model busy)."
+  },
+  "llmErrorBusy": {
+    "message": "The model is busy. Nothing was retried automatically. Use Retry when you want to try again.",
+    "description": "Friendly body when high-demand / overloaded retries are exhausted."
+  },
+  "llmErrorTitleInvalid": {
+    "message": "Invalid output",
+    "description": "Error card title for schema/validation failures."
+  },
+  "llmErrorTitleNoRecipe": {
+    "message": "No recipe",
+    "description": "Error card title when the model returns no_recipe."
+  },
+  "copyTable": {
+    "message": "Copy",
+    "description": "Copy tabulated recipe to clipboard."
+  },
+  "copyTableOk": {
+    "message": "Copied table to clipboard.",
+    "description": "Clipboard copy success."
+  },
+  "copyTableError": {
+    "message": "Could not copy: $DETAIL$",
+    "description": "Clipboard copy failure.",
+    "placeholders": {
+      "DETAIL": { "content": "$1", "example": "permission denied" }
+    }
+  },
+  "privacyTitle": {
+    "message": "Privacy policy",
+    "description": "Privacy page title."
+  },
+  "privacyLastUpdated": {
+    "message": "Effective date: December 1, 2026",
+    "description": "Privacy policy effective date."
+  },
+  "privacyIntro": {
+    "message": "This policy covers the Recipe Tabulator extension.",
+    "description": "Privacy policy introduction."
+  },
+  "privacyDataHeading": {
+    "message": "What data is involved",
+    "description": "Privacy section heading."
+  },
+  "privacyDataRecipe": {
+    "message": "By default, recipe text stays on your device. When you use your own API key, the recipe text, page title, and page address are sent to Google Gemini or xAI only after you accept a one-time notice.",
+    "description": "Privacy bullet about recipe content."
+  },
+  "privacyDataKeys": {
+    "message": "API keys and saved recipes are stored locally in Chrome extension storage (chrome.storage.local) on your device. Each provider’s key is stored separately. They are not synced via chrome.storage.sync and are not sent to the extension developer.",
+    "description": "Privacy bullet about local storage."
+  },
+  "privacyDataAnalytics": {
+    "message": "The extension does not collect analytics.",
+    "description": "Privacy bullet about analytics."
+  },
+  "privacyNotHeading": {
+    "message": "What we do not do",
+    "description": "Privacy section heading."
+  },
+  "privacyNotKey": {
+    "message": "We do not receive your API key.",
+    "description": "Privacy non-collection bullet."
+  },
+  "privacyNotRecipe": {
+    "message": "We do not receive recipe text on a developer-operated backend.",
+    "description": "Privacy non-collection bullet."
+  },
+  "privacyNotSell": {
+    "message": "We do not sell or share your data (there is no developer-side dataset to share).",
+    "description": "Privacy non-sharing bullet."
+  },
+  "privacyControlsHeading": {
+    "message": "Your controls",
+    "description": "Privacy section heading."
+  },
+  "privacyControlsRecipes": {
+    "message": "Remove saved recipes from the in-extension dashboard.",
+    "description": "Privacy controls bullet."
+  },
+  "privacyControlsClear": {
+    "message": "Clear extension data in Chrome settings, or uninstall the extension, to remove local storage including your API key.",
+    "description": "Privacy controls bullet."
+  },
+  "privacyContactHeading": {
+    "message": "Contact",
+    "description": "Privacy contact heading."
+  },
+  "privacyContactLead": {
+    "message": "Privacy questions:",
+    "description": "Lead-in before the privacy contact email link."
+  },
+  "optionsEngineLegend": {
+    "message": "How recipes are read",
+    "description": "Settings section for on-device or AI parsing."
+  },
+  "optionsEngineLocal": {
+    "message": "On this device, no AI",
+    "description": "Local parsing mode."
+  },
+  "optionsEngineLocalHint": {
+    "message": "Recipe Tabulator reads the page itself. Nothing is sent to Gemini or xAI.",
+    "description": "Hint for local mode."
+  },
+  "optionsEngineModel": {
+    "message": "Use my API key",
+    "description": "Model parsing mode."
+  },
+  "optionsEngineModelHint": {
+    "message": "The recipe text from the page is sent to the provider you select, after you accept the one-time notice.",
+    "description": "Hint for model mode."
+  },
+  "optionsClearKey": {
+    "message": "Clear key",
+    "description": "Removes the selected provider API key and its model list."
+  },
+  "optionsKeyCleared": {
+    "message": "Key cleared for this provider.",
+    "description": "Status after Clear key."
+  },
+  "localDisclaimer": {
+    "message": "Read on this device, without an AI model. An ingredient is marked on a step when the step names it, and amounts are not split. This can be wrong.",
+    "description": "Shown on tables built without an AI model."
+  },
+  "localUnparsedTitle": {
+    "message": "This page couldn't be read on this device",
+    "description": "Title when local parsing finds no ingredient and step lists."
+  },
+  "localUnparsedBody": {
+    "message": "Recipe Tabulator didn't find both an ingredient list and a step list. Nothing was sent to an AI model.",
+    "description": "Body when local parsing cannot build a table."
+  },
+  "providerNoticeTitle": {
+    "message": "Send this page to your AI provider?",
+    "description": "One-time notice title before the first provider call."
+  },
+  "providerNoticeBody": {
+    "message": "Recipe Tabulator will send the recipe text from this page, and your API key, to Google Gemini or xAI, whichever you selected in Settings. It is not sent to the developer of this extension.",
+    "description": "One-time notice body."
+  },
+  "providerNoticeAccept": {
+    "message": "Accept and continue",
+    "description": "Accepts the provider notice."
+  },
+  "providerNoticeLocal": {
+    "message": "Stay on this device",
+    "description": "Switches to local mode instead of sending the page."
+  },
+  "editRecipe": {
+    "message": "Edit",
+    "description": "Opens the recipe editor."
+  },
+  "editHeading": {
+    "message": "Edit recipe",
+    "description": "Edit page heading."
+  },
+  "editShowTutorial": {
+    "message": "Show tutorial",
+    "description": "Opens the edit tutorial again."
+  },
+  "editAdd": {
+    "message": "+",
+    "description": "Adds a row or step from the top of the editor."
+  },
+  "editUndo": {
+    "message": "Undo",
+    "description": "Undoes the last edit."
+  },
+  "editDelete": {
+    "message": "Delete",
+    "description": "Deletes the selected item."
+  },
+  "editMerge": {
+    "message": "Merge steps",
+    "description": "Merges the selected steps."
+  },
+  "editReset": {
+    "message": "Reset to original",
+    "description": "Restores the recipe from when the editor opened."
+  },
+  "editCancel": {
+    "message": "Cancel",
+    "description": "Leaves the editor without saving."
+  },
+  "editDone": {
+    "message": "Done",
+    "description": "Saves the edited recipe."
+  },
+  "editTitleLabel": {
+    "message": "Title",
+    "description": "Recipe title field."
+  },
+  "editNotesLabel": {
+    "message": "Notes",
+    "description": "Recipe notes field."
+  },
+  "editRowsHeading": {
+    "message": "Ingredients, prep, and notes",
+    "description": "Editor section for rows."
+  },
+  "editStepsHeading": {
+    "message": "Steps",
+    "description": "Editor section for steps."
+  },
+  "editAddRow": {
+    "message": "Add a row",
+    "description": "Hover control between rows."
+  },
+  "editAddStep": {
+    "message": "Add a step",
+    "description": "Hover control between steps."
+  },
+  "editNoUnit": {
+    "message": "no unit",
+    "description": "Counted items that have no unit."
+  },
+  "editSelectStep": {
+    "message": "Select step",
+    "description": "Checkbox used to merge steps."
+  },
+  "editStepNumber": {
+    "message": "Step $N$",
+    "description": "Step number choice.",
+    "placeholders": { "N": { "content": "$1", "example": "1" } }
+  },
+  "editTime": { "message": "Time", "description": "Step time field." },
+  "editTemperature": { "message": "Temperature", "description": "Step temperature field." },
+  "editStepNote": { "message": "Note", "description": "Note inside a step." },
+  "editInstruction": { "message": "Instruction", "description": "Step instruction." },
+  "editTool": { "message": "Tool", "description": "Tool inside a step." },
+  "editPartial": { "message": "Partial amount", "description": "Partial amount inside a step." },
+  "editIngredient": { "message": "Ingredient", "description": "Add an ingredient row." },
+  "editPrep": { "message": "Prep", "description": "Add a prep row." },
+  "editNote": { "message": "Note", "description": "Add a note row." },
+  "editStorage": { "message": "Storage", "description": "Add a storage row." },
+  "editStep": { "message": "Step", "description": "Add a step." },
+  "editAmount": { "message": "Amount", "description": "Amount field placeholder." },
+  "editAddPartial": { "message": "Add partial", "description": "Adds a partial amount to the step." },
+  "editNewIngredient": { "message": "New ingredient", "description": "Default name for a new ingredient." },
+  "editNewStorage": { "message": "Store leftovers", "description": "Default storage row." },
+  "editNewPrep": { "message": "Prep", "description": "Default prep row." },
+  "editNewNote": { "message": "Note", "description": "Default note row." },
+  "editNewStep": { "message": "New step", "description": "Default step name." },
+  "editNewTool": { "message": "Tool", "description": "Default tool name." },
+  "editLeaveConfirm": {
+    "message": "Leave without saving these edits?",
+    "description": "Confirm leaving the editor with unsaved edits."
+  },
+  "editDeleteStepConfirm": {
+    "message": "This step still has amounts. Delete it?",
+    "description": "Confirm deleting a step that uses ingredients."
+  },
+  "editUnitConfirm": {
+    "message": "These units cannot be converted. Change them anyway?",
+    "description": "Confirm a unit change that cannot be converted."
+  },
+  "editRetabulateConfirm": {
+    "message": "Re-tabulate and discard unsaved edits?",
+    "description": "Confirm re-tabulate while the editor has unsaved edits."
+  },
+  "editChangedElsewhere": {
+    "message": "This recipe was updated from another edit. The latest save is shown.",
+    "description": "Shown when the same recipe is saved elsewhere."
+  },
+  "editSaved": { "message": "Saved on this device.", "description": "Edit page save confirmation." },
+  "editMissing": { "message": "That recipe is not on this device.", "description": "Missing saved recipe." },
+  "editUntitled": { "message": "Untitled recipe", "description": "Fallback title when saving." },
+  "editNeedsLook": {
+    "message": "This table needs a look before it can be saved.",
+    "description": "Shown while validation still fails."
+  },
+  "editWarnInvalid": {
+    "message": "This table still needs a look ($CODE$).",
+    "description": "Validation error in the editor.",
+    "placeholders": { "CODE": { "content": "$1", "example": "amount_sum_mismatch" } }
+  },
+  "editWarnBlankStep": { "message": "A step has a blank name.", "description": "Blank step warning." },
+  "editWarnBlankIngredient": { "message": "An ingredient has a blank name.", "description": "Blank ingredient warning." },
+  "editWarnUnused": { "message": "An ingredient is not used in any step.", "description": "Unused ingredient warning." },
+  "editWarnEmptyStep": { "message": "A step has no ingredients.", "description": "Empty step warning." },
+  "editWarnDuplicate": {
+    "message": "Two ingredients share a name. Merge them, or use partial amounts in steps instead.",
+    "description": "Duplicate ingredient warning."
+  },
+  "editMergeDuplicates": { "message": "Merge", "description": "Merges duplicate ingredients." },
+  "editWarnPartialExceeds": { "message": "A partial is larger than the total.", "description": "Partial exceeds total." },
+  "editWarnNonPositive": { "message": "An amount is zero or negative.", "description": "Non-positive amount." },
+  "editWarnNonNumeric": { "message": "A non-numeric amount is kept as text and left out of the math.", "description": "Text amount warning." },
+  "editWarnSum": { "message": "Partials do not add up to the total.", "description": "Partial sum warning." },
+  "editWarnWholeAndPartial": { "message": "A whole-use mark is next to a partial on another step.", "description": "Mixed whole-use and partial." },
+  "editUpdated": { "message": "Updated from another edit.", "description": "Dashboard notice after a newer save." },
+  "editTutorialNext": { "message": "Next", "description": "Tutorial next." },
+  "editTutorialPrevious": { "message": "Previous", "description": "Tutorial previous." },
+  "editTutorialSkip": { "message": "Skip", "description": "Skips the whole tutorial." },
+  "editTutorialFinish": { "message": "Finish", "description": "Finishes the tutorial." }
+}
