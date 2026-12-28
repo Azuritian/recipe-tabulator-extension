@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Effective date: December 1, 2026
+Effective date: December 28, 2026
 
 ## Information We Collect
 
