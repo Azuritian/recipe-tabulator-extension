@@ -50,6 +50,7 @@ describe("edit page", { timeout: 60000 }, () => {
     }, [pan, legacy]);
     page = await context.newPage();
     page.setDefaultTimeout(8000);
+    await page.bringToFront();
   });
 
   after(async () => {
@@ -59,8 +60,88 @@ describe("edit page", { timeout: 60000 }, () => {
 
   async function openRecipe(id) {
     assert.ok(page);
+    await page.bringToFront();
     await page.goto(editUrl(id), { waitUntil: "load" });
     await page.locator("#done-edit").waitFor({ timeout: 10000 });
+    await page.locator("#editor tr[data-kind='ingredient']").first().waitFor({ timeout: 10000 });
+    await page.waitForFunction(() => {
+      const model = document.getElementById("editor-model");
+      return Boolean(model && model.textContent);
+    });
+  }
+
+  /**
+   * @param {string} selector
+   */
+  async function waitForInlineEdit(selector) {
+    assert.ok(page);
+    await page.waitForFunction(
+      (sel) => {
+        const node = document.querySelector(sel);
+        return Boolean(
+          node instanceof HTMLElement &&
+            node.getAttribute("contenteditable") === "true" &&
+            document.activeElement === node,
+        );
+      },
+      selector,
+      { timeout: 2000 },
+    );
+  }
+
+  /**
+   * Click a table field and wait until it is the focused inline editor.
+   * @param {string} selector
+   */
+  async function beginInlineEdit(selector) {
+    assert.ok(page);
+    await page.bringToFront();
+    const field = page.locator(selector);
+    await field.click();
+    try {
+      await waitForInlineEdit(selector);
+    } catch {
+      await field.click();
+      await waitForInlineEdit(selector);
+    }
+  }
+
+  /**
+   * @param {string} selector
+   * @param {string} text
+   */
+  async function replaceInlineText(selector, text) {
+    assert.ok(page);
+    await beginInlineEdit(selector);
+    await page.keyboard.press("Control+A");
+    await page.keyboard.type(text);
+    await page.keyboard.press("Enter");
+  }
+
+  /**
+   * Hover the warning icon until its tip stays visible long enough to read.
+   * Parallel headed tests share one X pointer, so a sibling file can park the
+   * real cursor and fire pointerleave before the tip text is read.
+   * @param {import('playwright').Locator} icon
+   */
+  async function readVisibleWarnTip(icon) {
+    assert.ok(page);
+    const tip = page.locator(".edit-warn-tip");
+    const deadline = Date.now() + 8000;
+    /** @type {unknown} */
+    let lastError = null;
+    while (Date.now() < deadline) {
+      try {
+        await page.bringToFront();
+        await icon.hover();
+        await tip.waitFor({ state: "visible", timeout: 400 });
+        const text = (await tip.innerText({ timeout: 400 })).trim();
+        if (text) return text;
+      } catch (error) {
+        lastError = error;
+      }
+    }
+    throw lastError instanceof Error ? lastError : new Error("warning tip did not stay visible");
   }
 
   async function tableMatchesRender() {
@@ -164,10 +245,7 @@ describe("edit page", { timeout: 60000 }, () => {
     const icon = page.locator(".edit-warn[data-column-id='s4']");
     await icon.waitFor({ state: "visible" });
     assert.equal(await icon.getAttribute("title"), null);
-    await icon.hover();
-    const tip = page.locator(".edit-warn-tip");
-    await tip.waitFor({ state: "visible" });
-    assert.match(await tip.innerText(), /same tool/i);
+    assert.match(await readVisibleWarnTip(icon), /same tool/i);
     await tableMatchesRender();
   });
 
@@ -191,47 +269,33 @@ describe("edit page", { timeout: 60000 }, () => {
 
   it("edits visible text in place and reverts a change the checker rejects", async () => {
     await openRecipe(pan.id);
-    const name = page.locator("tr[data-row-id='oil'] .rt-name");
-    await name.click();
-    await page.keyboard.press("Control+A");
-    await page.keyboard.type("olive oil");
-    await page.keyboard.press("Enter");
+    const nameSel = "tr[data-row-id='oil'] .rt-name";
+    await replaceInlineText(nameSel, "olive oil");
     await page.waitForFunction(() => {
       const model = document.getElementById("editor-model");
       return Boolean(model && model.textContent && model.textContent.includes("olive oil"));
     });
     assert.equal((await modelTable()).rows.find((row) => row.id === "oil").label, "olive oil");
 
-    const instruction = page.locator("td.is-step-block[data-column-id='s1'] .rt-step-instruction");
-    await instruction.click();
-    await page.keyboard.press("Control+A");
-    await page.keyboard.type("Heat the oil");
-    await page.keyboard.press("Enter");
+    await replaceInlineText("td.is-step-block[data-column-id='s1'] .rt-step-instruction", "Heat the oil");
     await page.waitForFunction(() => {
       const model = document.getElementById("editor-model");
       return Boolean(model && model.textContent && model.textContent.includes("Heat the oil"));
     });
 
-    const total = page.locator("tr[data-row-id='onion'] .rt-total");
-    await total.click();
-    await page.keyboard.press("Control+A");
-    await page.keyboard.type("2");
-    await page.keyboard.press("Enter");
+    await replaceInlineText("tr[data-row-id='onion'] .rt-total", "2");
     await page.waitForFunction(() => {
       const model = document.getElementById("editor-model");
       return Boolean(model && model.textContent && model.textContent.includes('"value":2'));
     });
     assert.equal(await page.locator("tr[data-row-id='onion'] .rt-total").innerText(), "2");
 
-    await name.click();
-    await page.keyboard.press("Control+A");
-    await page.keyboard.type("1 oil");
-    await page.keyboard.press("Enter");
+    await replaceInlineText(nameSel, "1 oil");
     await page.waitForFunction(() => {
       const node = document.querySelector("tr[data-row-id='oil'] .rt-name");
       return Boolean(node && /amount/i.test(node.getAttribute("title") || ""));
     });
-    assert.equal(await name.innerText(), "olive oil");
+    assert.equal(await page.locator(nameSel).innerText(), "olive oil");
   });
 
   it("inserts a row from the ingredient border and deletes it with a borderless x", async () => {
@@ -319,6 +383,7 @@ describe("edit page", { timeout: 60000 }, () => {
     await menu.getByRole("button", { name: "Time", exact: true }).click();
     const fact = page.locator("[data-fact='times']:focus");
     await fact.waitFor({ state: "visible", timeout: 2000 });
+    await waitForInlineEdit("[data-fact='times']");
     await page.keyboard.press("Control+A");
     await page.keyboard.type("4 min");
     await page.keyboard.press("Enter");
