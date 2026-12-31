@@ -1007,16 +1007,6 @@ select {
   margin-top: 0.5rem;
 }
 
-.rt-sample-banner {
-  margin: 0 0 0.65rem;
-  padding: 0.45rem 0.6rem;
-  border-radius: 8px;
-  border: 1px solid var(--rt-warn-line);
-  background: var(--rt-warn-bg);
-  color: var(--rt-warn-ink);
-  font-size: 0.85rem;
-}
-
 .rt-table-wrap {
   position: relative;
   width: max-content;

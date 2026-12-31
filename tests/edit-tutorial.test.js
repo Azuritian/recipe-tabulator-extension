@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { advanceTutorial, tutorialShouldShow, TUTORIAL_STEPS } from "../lib/edit/tutorial.js";
-import { SAMPLE_RECIPE_PAYLOAD } from "../lib/llm/fixtures/sample-recipe.js";
+import { SAMPLE_RECIPE_PAYLOAD } from "./fixtures/sample-recipe.js";
 import { buildGraphFromTable, validateRecipePayload } from "../lib/llm/schema.js";
 import { saveOrReplaceRecipeByUrl, saveRecipe } from "../lib/recipes/saved.js";
 import { createMemoryStorage } from "../lib/storage.js";

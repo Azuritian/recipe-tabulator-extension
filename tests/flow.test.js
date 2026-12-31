@@ -10,33 +10,12 @@ import {
   sidePanelView,
   tabulatedResultActions,
 } from "../lib/ux/flow.js";
-import { SAMPLE_RECIPE_PAYLOAD } from "../lib/llm/fixtures/sample-recipe.js";
 
 describe("phase 5 ux flow", () => {
   const candidate = { id: "c1", title: "Soup" };
 
-  it("surfaces sample recipe title in chrome with no URL/host chip", () => {
+  it("keeps host page chrome for a successful tabulation", () => {
     const chrome = resultChromeMeta({
-      usedSample: true,
-      llmStatus: "ok",
-      pageUrl: "https://www.google.com/",
-      pageTitle: "Google",
-      selectedTitle: "Google",
-      selectedPreview: "Search the world's information.",
-      recipePayload: SAMPLE_RECIPE_PAYLOAD,
-    });
-    assert.equal(chrome.fromSample, true);
-    assert.equal(chrome.resultTitle, "Skillet Eggs with Toast");
-    assert.equal(chrome.selectedTitle, "Skillet Eggs with Toast");
-    assert.match(chrome.selectedPreview, /Built-in sample/i);
-    // Page chip must stay hidden — no host URL for built-in sample.
-    assert.equal(chrome.pageUrl, "");
-    assert.equal(chrome.pageTitle, "");
-  });
-
-  it("keeps host page chrome for live (non-sample) success", () => {
-    const chrome = resultChromeMeta({
-      usedSample: false,
       llmStatus: "ok",
       pageUrl: "https://www.simplyrecipes.com/recipes/perfect_guacamole/",
       pageTitle: "Perfect Guacamole",
@@ -49,28 +28,10 @@ describe("phase 5 ux flow", () => {
         },
       },
     });
-    assert.equal(chrome.fromSample, false);
     assert.equal(chrome.pageUrl, "https://www.simplyrecipes.com/recipes/perfect_guacamole/");
     assert.equal(chrome.pageTitle, "Perfect Guacamole");
     assert.equal(chrome.selectedTitle, "Perfect Guacamole");
     assert.equal(chrome.resultTitle, "How to Make the Best Guacamole");
-  });
-
-  it("keeps sample title (still no URL chip) while re-tabulating", () => {
-    const chrome = resultChromeMeta({
-      usedSample: true,
-      llmStatus: "loading",
-      pageUrl: "https://www.google.com/",
-      pageTitle: "Google",
-      selectedTitle: "Google",
-      selectedPreview: "Search the world's information.",
-      recipePayload: SAMPLE_RECIPE_PAYLOAD,
-    });
-    assert.equal(chrome.fromSample, true);
-    assert.equal(chrome.selectedTitle, "Skillet Eggs with Toast");
-    assert.equal(chrome.resultTitle, "Skillet Eggs with Toast");
-    assert.equal(chrome.pageUrl, "");
-    assert.equal(chrome.pageTitle, "");
   });
 
   it("auto-tabulates only for an idle selected candidate", () => {
@@ -157,14 +118,6 @@ describe("phase 5 ux flow", () => {
     assert.equal(
       needsProviderNotice({
         engine: "local",
-        providerNoticeAccepted: false,
-      }),
-      false,
-    );
-    assert.equal(
-      needsProviderNotice({
-        engine: "model",
-        useSampleRecipe: true,
         providerNoticeAccepted: false,
       }),
       false,

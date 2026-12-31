@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { listEnabledProviders, resolveModelId } from "../lib/llm/index.js";
-import { SAMPLE_RECIPE_PAYLOAD } from "../lib/llm/fixtures/sample-recipe.js";
+import { SAMPLE_RECIPE_PAYLOAD } from "./fixtures/sample-recipe.js";
 import { tabulateCandidate } from "../lib/llm/pipeline.js";
 import {
   XAI_CONSOLE_URL,
@@ -244,7 +244,8 @@ describe("xAI responses request and mapping", () => {
         apiKey: FAKE_KEY,
         modelId: "grok-4.3",
         modelOverride: " grok-4.7 ",
-        useSampleRecipe: false,
+        engine: "model",
+        providerNoticeAccepted: true,
       },
       fetchImpl,
       sleep: async () => {},
@@ -252,7 +253,6 @@ describe("xAI responses request and mapping", () => {
 
     assert.equal(result.ok, true);
     if (result.ok) {
-      assert.equal(result.usedSample, false);
       assert.equal(result.data.recipe.title, "Skillet Eggs with Toast");
       const html = renderRecipeTableHtml(result.data.table);
       assert.match(html, /<table/);
@@ -265,33 +265,6 @@ describe("xAI responses request and mapping", () => {
     assert.equal(resolveModelId({ modelId: "grok-4.3", modelOverride: " grok-4.7 " }), "grok-4.7");
   });
 
-  it("sample mode still tabulates with xAI selected and no key", async () => {
-    let called = false;
-    const result = await tabulateCandidate({
-      candidate: {
-        title: "Example Domain",
-        method: "visible-text",
-        payload: "not a recipe",
-      },
-      settings: {
-        providerId: "xai",
-        apiKey: "",
-        modelId: "",
-        useSampleRecipe: true,
-      },
-      fetchImpl: async () => {
-        called = true;
-        throw new Error("network");
-      },
-    });
-    assert.equal(called, false);
-    assert.equal(result.ok, true);
-    if (result.ok) {
-      assert.equal(result.usedSample, true);
-      assert.equal(result.data.recipe.title, "Skillet Eggs with Toast");
-    }
-  });
-
   it("returns missing_key for live xAI tabulation without a key", async () => {
     const result = await tabulateCandidate({
       candidate: { title: "Soup", method: "visible-text", payload: "soup" },
@@ -299,7 +272,8 @@ describe("xAI responses request and mapping", () => {
         providerId: "xai",
         apiKey: "",
         modelId: "grok-4.7",
-        useSampleRecipe: false,
+        engine: "model",
+        providerNoticeAccepted: true,
       },
     });
     assert.equal(result.ok, false);

@@ -246,7 +246,6 @@ describe("storage helpers", () => {
       modelId: "gemini-2.0-flash",
       modelOverride: "gemini-custom-id",
       textCap: 12000,
-      useSampleRecipe: true,
       cachedModels: [{ id: "gemini-2.0-flash", displayName: "Flash" }],
       modelsFetchedAt: 5,
       modelsFromFallback: false,
@@ -256,7 +255,6 @@ describe("storage helpers", () => {
     assert.equal(migrated.apiKey, "AIzaSyLegacyKey_xxxx");
     assert.equal(migrated.modelOverride, "gemini-custom-id");
     assert.equal(migrated.textCap, 12000);
-    assert.equal(migrated.useSampleRecipe, true);
     assert.equal(migrated.byProvider.gemini.apiKey, "AIzaSyLegacyKey_xxxx");
     assert.equal(migrated.byProvider.xai.apiKey, "");
 

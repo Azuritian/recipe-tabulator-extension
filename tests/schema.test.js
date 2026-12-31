@@ -25,8 +25,7 @@ function geminiSse(payload) {
   };
 }
 
-import { SAMPLE_RECIPE_PAYLOAD } from "../lib/llm/fixtures/sample-recipe.js";
-import { getMockRecipePayload } from "../lib/llm/providers/mock.js";
+import { SAMPLE_RECIPE_PAYLOAD } from "./fixtures/sample-recipe.js";
 import {
   extractGeminiText,
   generateStructuredRecipe as generateGemini,
@@ -594,7 +593,8 @@ describe("layout rules (prompt + validator)", () => {
         providerId: "gemini",
         apiKey: "AIzaSyOrderKey_ABCDEF",
         modelId: "gemini-flash-latest",
-        useSampleRecipe: false,
+        engine: "model",
+        providerNoticeAccepted: true,
       },
       fetchImpl: async () => geminiSse(payload),
     });
@@ -1024,42 +1024,7 @@ describe("parseJsonFromModelText", () => {
   });
 });
 
-describe("mock + pipeline", () => {
-  it("mock generate returns a clonable fixture without fetch", async () => {
-    const one = getMockRecipePayload();
-    const two = getMockRecipePayload();
-    one.recipe.title = "mutated";
-    assert.notEqual(two.recipe.title, "mutated");
-  });
-
-  it("tabulateCandidate succeeds with sample recipe mode without an API key", async () => {
-    const result = await tabulateCandidate({
-      candidate: {
-        // Host-page title must not overwrite the built-in sample title.
-        title: "Example Domain",
-        method: "visible-text",
-        payload: "This domain is for use in documentation examples.",
-      },
-      settings: {
-        providerId: "gemini",
-        apiKey: "",
-        modelId: "gemini-2.0-flash",
-        useSampleRecipe: true,
-      },
-      sourceUrl: "https://example.com/",
-    });
-    assert.equal(result.ok, true);
-    if (result.ok) {
-      assert.equal(result.usedSample, true);
-      assert.equal(result.data.recipe.title, "Skillet Eggs with Toast");
-      assert.equal(
-        result.data.recipe.sourceUrl,
-        "https://example.test/skillet-eggs",
-      );
-      assert.equal(result.data.recipe.title.includes("Example"), false);
-    }
-  });
-
+describe("pipeline", () => {
   it("tabulateCandidate returns missing_key when live and no key", async () => {
     const result = await tabulateCandidate({
       candidate: {
@@ -1071,7 +1036,6 @@ describe("mock + pipeline", () => {
         providerId: "gemini",
         apiKey: "",
         modelId: "gemini-2.0-flash",
-        useSampleRecipe: false,
       },
     });
     assert.equal(result.ok, false);
@@ -1089,7 +1053,8 @@ describe("mock + pipeline", () => {
         providerId: "gemini",
         apiKey: "AIzaSyHasKeyNoModel",
         modelId: "",
-        useSampleRecipe: false,
+        engine: "model",
+        providerNoticeAccepted: true,
       },
     });
     assert.equal(result.ok, false);
@@ -1113,7 +1078,8 @@ describe("mock + pipeline", () => {
         providerId: "gemini",
         apiKey: "AIzaSyRepairKey_ABCDEF",
         modelId: "gemini-flash-latest",
-        useSampleRecipe: false,
+        engine: "model",
+        providerNoticeAccepted: true,
       },
       fetchImpl: async () => {
         calls += 1;
@@ -1144,7 +1110,8 @@ describe("mock + pipeline", () => {
         providerId: "gemini",
         apiKey: "AIzaSyRepairKey_ABCDEF",
         modelId: "gemini-flash-latest",
-        useSampleRecipe: false,
+        engine: "model",
+        providerNoticeAccepted: true,
       },
       fetchImpl: async () => {
         calls += 1;

@@ -19,7 +19,7 @@ import {
   undoEdit,
 } from "../lib/edit/ops.js";
 import { handoffAppliesToPage, handoffArea } from "../lib/edit/handoff.js";
-import { SAMPLE_RECIPE_PAYLOAD } from "../lib/llm/fixtures/sample-recipe.js";
+import { SAMPLE_RECIPE_PAYLOAD } from "./fixtures/sample-recipe.js";
 import { recipeTableToPlainText } from "../lib/table/render.js";
 
 /**
