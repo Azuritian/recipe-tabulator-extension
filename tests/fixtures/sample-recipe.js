@@ -1,4 +1,4 @@
-/** Built-in sample tabular recipe (no network). Used for troubleshooting. */
+/** Test fixture tabular recipe (not shipped). */
 export const SAMPLE_RECIPE_PAYLOAD = {
   version: 1,
   locale: "en",
@@ -6,7 +6,7 @@ export const SAMPLE_RECIPE_PAYLOAD = {
     title: "Skillet Eggs with Toast",
     sourceUrl: "https://example.test/skillet-eggs",
     servings: "2",
-    notes: "Built-in sample used to check the extension without calling an LLM.",
+    notes: "Test fixture tabular recipe.",
   },
   graph: {
     nodes: [

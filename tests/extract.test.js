@@ -18,17 +18,11 @@ import {
   shouldPaintSessionAfterExtract,
 } from "../lib/extract/run.js";
 import {
-  SAMPLE_BRIDGE_CANDIDATE_ID,
-  resolveExtractCandidates,
-} from "../lib/extract/sample-bridge.js";
-import {
   EXTRACTION_SESSION_KEY,
   getExtractionSession,
   saveExtractionSession,
 } from "../lib/extract/session.js";
 import { applyTextCap } from "../lib/extract/visible-text.js";
-import { resultChromeMeta, shouldAutoTabulate } from "../lib/ux/flow.js";
-import { SAMPLE_RECIPE_PAYLOAD } from "../lib/llm/fixtures/sample-recipe.js";
 import { createMemoryStorage, SETTINGS_STORAGE_KEY } from "../lib/storage.js";
 
 const fixtures = join(dirname(fileURLToPath(import.meta.url)), "fixtures");
@@ -167,74 +161,8 @@ describe("applyTextCap / restricted URLs", () => {
   });
 });
 
-describe("sample bridge for empty extracts", () => {
-  it("injects a selected sample candidate when sample mode is on and scrape is empty", () => {
-    const resolved = resolveExtractCandidates({
-      candidates: [],
-      useSampleRecipe: true,
-    });
-    assert.equal(resolved.status, "candidates");
-    assert.equal(resolved.bridgedSample, true);
-    assert.equal(resolved.candidates.length, 1);
-    assert.equal(resolved.selectedId, SAMPLE_BRIDGE_CANDIDATE_ID);
-    assert.equal(resolved.candidates[0].title, "Skillet Eggs with Toast");
-    assert.equal(
-      shouldAutoTabulate({
-        status: resolved.status,
-        selectedId: resolved.selectedId,
-        candidates: resolved.candidates,
-        llmStatus: "idle",
-      }),
-      true,
-    );
-  });
-
-  it("leaves empty extracts empty when sample mode is off", () => {
-    const resolved = resolveExtractCandidates({
-      candidates: [],
-      useSampleRecipe: false,
-    });
-    assert.equal(resolved.status, "empty");
-    assert.equal(resolved.bridgedSample, false);
-    assert.equal(resolved.candidates.length, 0);
-    assert.equal(resolved.selectedId, null);
-  });
-
-  it("does not invent candidates when real ones already exist", () => {
-    const real = [
-      {
-        id: "jsonld-0",
-        method: /** @type {const} */ ("jsonld"),
-        title: "Real Soup",
-        preview: "soup",
-        payload: { name: "Real Soup" },
-      },
-    ];
-    const resolved = resolveExtractCandidates({
-      candidates: real,
-      useSampleRecipe: true,
-    });
-    assert.equal(resolved.bridgedSample, false);
-    assert.equal(resolved.candidates.length, 1);
-    assert.equal(resolved.selectedId, "jsonld-0");
-  });
-
-  it("sample success chrome still hides the page URL chip after bridge tabulate", () => {
-    const chrome = resultChromeMeta({
-      usedSample: true,
-      llmStatus: "ok",
-      pageUrl: "https://www.google.com/",
-      pageTitle: "Google",
-      selectedTitle: "Skillet Eggs with Toast",
-      recipePayload: SAMPLE_RECIPE_PAYLOAD,
-    });
-    assert.equal(chrome.fromSample, true);
-    assert.equal(chrome.pageUrl, "");
-    assert.equal(chrome.pageTitle, "");
-    assert.equal(chrome.resultTitle, "Skillet Eggs with Toast");
-  });
-
-  it("extract on a google-like empty page with sample ON reaches a bridge candidate", async () => {
+describe("empty page extract", () => {
+  it("extract on a google-like empty page stays empty", async () => {
     const memory = createMemoryStorage();
     memory.session = memory.local;
     await memory.local.set({
@@ -242,69 +170,6 @@ describe("sample bridge for empty extracts", () => {
         providerId: "gemini",
         apiKey: "",
         modelId: "",
-        engine: "model",
-        useSampleRecipe: true,
-      },
-    });
-
-    const previousChrome = globalThis.chrome;
-    globalThis.chrome = {
-      tabs: {
-        async query() {
-          return [{ id: 7, url: "https://www.google.com/", title: "Google" }];
-        },
-      },
-      scripting: {
-        async executeScript() {
-          // Short non-recipe text → zero candidates from scrape heuristics.
-          return [
-            {
-              result: {
-                jsonLdTexts: [],
-                visibleText: "Google Search",
-                title: "Google",
-                url: "https://www.google.com/",
-              },
-            },
-          ];
-        },
-      },
-      storage: memory,
-    };
-
-    try {
-      const result = await extractActiveTabRecipe({
-        t: (key) => key,
-      });
-      assert.equal(result.ok, true);
-      const session = await getExtractionSession(memory);
-      assert.ok(session);
-      assert.equal(session.status, "candidates");
-      assert.equal(session.selectedId, SAMPLE_BRIDGE_CANDIDATE_ID);
-      assert.equal(session.candidates[0]?.id, SAMPLE_BRIDGE_CANDIDATE_ID);
-      assert.equal(
-        shouldAutoTabulate({
-          status: session.status,
-          selectedId: session.selectedId,
-          candidates: session.candidates,
-          llmStatus: session.llmStatus || "idle",
-        }),
-        true,
-      );
-    } finally {
-      globalThis.chrome = previousChrome;
-    }
-  });
-
-  it("extract on a google-like empty page with sample OFF stays empty", async () => {
-    const memory = createMemoryStorage();
-    memory.session = memory.local;
-    await memory.local.set({
-      [SETTINGS_STORAGE_KEY]: {
-        providerId: "gemini",
-        apiKey: "",
-        modelId: "",
-        useSampleRecipe: false,
       },
     });
 

@@ -3,7 +3,6 @@ import { describe, it } from "node:test";
 
 import {
   canPersistSettingsWithoutKey,
-  isSampleOffWithoutKey,
   resolveSavedApiKey,
   shouldApplyFetchedModels,
   shouldBlankModelsOnListFailure,
@@ -73,7 +72,7 @@ describe("options model-list failure policy", () => {
     assert.equal(shouldBlankModelsOnListFailure(null), true);
   });
 
-  it("still persists prefs (sample-off) when listModels fails during save", () => {
+  it("still persists prefs when listModels fails during save", () => {
     assert.equal(shouldPersistPrefsDespiteModelListFailure(), true);
   });
 
@@ -83,48 +82,32 @@ describe("options model-list failure policy", () => {
   });
 });
 
-describe("options sample-mode save policy", () => {
-  it("allows persisting sample-off with no API key (toggle must not trap)", () => {
+describe("options save without API key", () => {
+  it("allows persisting settings with no API key", () => {
     assert.equal(
       canPersistSettingsWithoutKey({
         hasTypedKey: false,
         hasExistingKey: false,
-        useSampleRecipe: false,
-      }),
-      true,
-    );
-    assert.equal(
-      isSampleOffWithoutKey({
-        hasTypedKey: false,
-        hasExistingKey: false,
-        useSampleRecipe: false,
       }),
       true,
     );
   });
 
-  it("round-trips sample-off with empty key through storage", async () => {
+  it("strips legacy sample-mode keys when saving", async () => {
     const memory = createMemoryStorage();
-    await saveSettings(
-      {
+    await memory.local.set({
+      rtSettings: {
         ...defaultSettings(),
         apiKey: "",
         useSampleRecipe: true,
+        useMockLlm: true,
       },
-      memory,
-    );
-    let loaded = await getSettings(memory);
-    assert.equal(loaded.useSampleRecipe, true);
-
-    await saveSettings(
-      {
-        ...loaded,
-        useSampleRecipe: false,
-      },
-      memory,
-    );
-    loaded = await getSettings(memory);
-    assert.equal(loaded.apiKey, "");
-    assert.equal(loaded.useSampleRecipe, false);
+    });
+    const loaded = await getSettings(memory);
+    assert.equal("useSampleRecipe" in loaded, false);
+    await saveSettings(loaded, memory);
+    const raw = await memory.local.get("rtSettings");
+    assert.equal(raw.rtSettings.useSampleRecipe, undefined);
+    assert.equal(raw.rtSettings.useMockLlm, undefined);
   });
 });

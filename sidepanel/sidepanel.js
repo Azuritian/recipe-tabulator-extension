@@ -316,6 +316,11 @@ function hostFromUrl(url) {
 async function refreshFooter() {
   try {
     cachedSettings = await getSettings();
+    if (cachedSettings.engine === "local" || session?.parsedLocally) {
+      footerStatusEl.hidden = false;
+      footerStatusEl.textContent = t("sidepanelFooterLocal");
+      return;
+    }
     const model = resolveModelId(cachedSettings) || "—";
     const providerInfo = getProvider(cachedSettings.providerId);
     const provider = providerInfo?.displayName || cachedSettings.providerId || "gemini";
@@ -347,9 +352,7 @@ function paint(next) {
     ? session.candidates.find((c) => c.id === session?.selectedId)
     : null;
 
-  // Sample success paints chrome from the sample payload (not the host tab).
   const chrome = resultChromeMeta({
-    usedSample: session.usedSample,
     llmStatus: session.llmStatus,
     pageUrl: session.pageUrl,
     pageTitle: session.pageTitle,
@@ -392,9 +395,7 @@ function paint(next) {
     selectedTitleEl.textContent = chrome.selectedTitle || selected.title;
     selectedPreviewEl.textContent =
       chrome.selectedPreview || selected.preview || "";
-    selectedMethodEl.textContent = chrome.fromSample
-      ? t("extractMethodSample")
-      : methodLabel(selected.method);
+    selectedMethodEl.textContent = methodLabel(selected.method);
     changeBtn.hidden = session.candidates.length < 2;
 
     const busy = session.llmStatus === "loading" || tabulateInFlight;
@@ -484,9 +485,6 @@ function paint(next) {
       const dims = document.createElement("span");
       dims.className = "chip";
       dims.textContent = t("llmResultMetaDims", [String(cols), String(rows)]);
-      if (session.usedSample) {
-        dims.title = t("llmResultMetaSample", [String(cols), String(rows)]);
-      }
       llmResultChipsEl.append(dims);
 
       const servings =
@@ -513,7 +511,6 @@ function paint(next) {
           }
           mountRecipeTable(payload.table, recipeTableRoot, {
             caption: "",
-            sampleBanner: session.usedSample ? t("llmSampleBanner") : "",
             showToolsInSteps: Boolean(cachedSettings?.showToolsInSteps),
             notes:
               payload.recipe && typeof payload.recipe.notes === "string"
@@ -584,7 +581,6 @@ async function selectCandidate(id) {
     llmErrorCode: undefined,
     llmErrorMessage: undefined,
     recipePayload: null,
-    usedSample: false,
     attempts: withoutAttempt(session.attempts, id),
   };
   lastAutoTabulateKey = null;
@@ -666,8 +662,6 @@ async function runTabulate(options = {}) {
     const attempts = continueConversation
       ? session.attempts
       : withoutAttempt(session.attempts, selected.id);
-    // Keep prior recipePayload / usedSample during loading so sample-mode chrome
-    // (page chip, selected card) does not flicker back to the host page.
     const loading = {
       ...session,
       attempts,
@@ -712,7 +706,6 @@ async function runTabulate(options = {}) {
         llmErrorCode: result.code,
         llmErrorMessage: result.error,
         recipePayload: null,
-        usedSample: false,
       };
       await saveExtractionSession(failed);
       paint(failed);
@@ -736,7 +729,6 @@ async function runTabulate(options = {}) {
       llmErrorCode: undefined,
       llmErrorMessage: undefined,
       recipePayload: result.data,
-      usedSample: result.usedSample,
       parsedLocally: Boolean(result.parsedLocally),
       needsReview: Boolean(result.needsReview),
     });

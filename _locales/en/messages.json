@@ -24,11 +24,11 @@
     "description": "Opens the options page."
   },
   "popupPhase2Note": {
-    "message": "Extract from the active tab. The side panel picks a recipe when needed, then builds the table. Enable a sample response in Settings to troubleshoot without your LLM.",
+    "message": "Extract from the active tab. The side panel picks a recipe when needed, then builds the table.",
     "description": "Legacy popup status copy."
   },
   "popupPhaseNote": {
-    "message": "Extract from the active tab. The side panel picks a recipe when needed, then builds the table. Enable a sample response in Settings to troubleshoot without your LLM.",
+    "message": "Extract from the active tab. The side panel picks a recipe when needed, then builds the table.",
     "description": "Status shown in the popup."
   },
   "sidepanelClose": {
@@ -42,18 +42,6 @@
   "llmTableLabel": {
     "message": "Tabular notation:",
     "description": "Label above the rendered recipe table."
-  },
-  "optionsTroubleshootLegend": {
-    "message": "Troubleshooting",
-    "description": "Settings fieldset for built-in sample response."
-  },
-  "optionsUseSampleRecipe": {
-    "message": "Use sample recipe response (skip your LLM)",
-    "description": "Checkbox to enable built-in sample tabulation."
-  },
-  "optionsUseSampleRecipeHint": {
-    "message": "Runs a built-in sample so you can tell whether a problem is Recipe Tabulator or your LLM. Turn off and save your API key for real recipes.",
-    "description": "Help text for sample recipe checkbox."
   },
   "llmTabulate": {
     "message": "Tabulate recipe",
@@ -99,7 +87,7 @@
     "description": "Shown during the one repair retry after schema validation fails."
   },
   "llmErrorMissingKey": {
-    "message": "No API key saved. Add one in Settings, or enable the sample recipe response.",
+    "message": "No API key saved. Add one in Settings.",
     "description": "missing_key error."
   },
   "llmErrorMissingModel": {
@@ -151,14 +139,6 @@
       "DETAIL": { "content": "$1", "example": "unknown_error" }
     }
   },
-  "llmResultMetaSample": {
-    "message": "Sample response validated: $COLS$ steps × $ROWS$ ingredient/tool rows.",
-    "description": "Success meta for sample/troubleshooting mode.",
-    "placeholders": {
-      "COLS": { "content": "$1", "example": "3" },
-      "ROWS": { "content": "$2", "example": "4" }
-    }
-  },
   "llmResultMetaDims": {
     "message": "$STEPS$ steps × $ROWS$ rows",
     "description": "Compact dimensions chip.",
@@ -174,10 +154,6 @@
       "COLS": { "content": "$1", "example": "3" },
       "ROWS": { "content": "$2", "example": "4" }
     }
-  },
-  "llmSampleBanner": {
-    "message": "Sample response (not from your LLM) — useful for checking the extension.",
-    "description": "Banner above a sample-mode table."
   },
   "llmPhase3Next": {
     "message": "Tabular notation for this recipe:",
@@ -244,10 +220,6 @@
   "extractMethodDom": {
     "message": "Source: ingredient and step lists",
     "description": "Candidate method label for heading lists."
-  },
-  "extractMethodSample": {
-    "message": "Source: built-in sample recipe",
-    "description": "Method label when the tabulated result is the built-in sample (not the host page)."
   },
   "extractNoPreview": {
     "message": "No preview available.",
@@ -526,10 +498,6 @@
     "message": "Settings saved. Pick a model after verifying your API key.",
     "description": "Success after save when no model id is selected yet."
   },
-  "optionsStatusSavedSampleOffNoKey": {
-    "message": "Sample mode off and saved. Add and verify an API key to tabulate live recipes.",
-    "description": "Success after turning off sample recipe mode without an API key yet."
-  },
   "optionsStatusModelsOk": {
     "message": "Model list updated from your provider account.",
     "description": "Success after refresh models."
@@ -605,6 +573,10 @@
   "sidepanelIdleHeading": {
     "message": "No recipe yet",
     "description": "Idle empty-state heading in the side panel."
+  },
+  "sidepanelFooterLocal": {
+    "message": "Parsed on this device",
+    "description": "Footer when on-device parsing is selected or produced the table."
   },
   "sidepanelFooterVerified": {
     "message": "$PROVIDER$ · $MODEL$ · Key verified",

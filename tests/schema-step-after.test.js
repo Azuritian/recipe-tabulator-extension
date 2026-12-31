@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { SAMPLE_RECIPE_PAYLOAD } from "../lib/llm/fixtures/sample-recipe.js";
+import { SAMPLE_RECIPE_PAYLOAD } from "./fixtures/sample-recipe.js";
 import { validateRecipePayload } from "../lib/llm/schema.js";
 
 /**

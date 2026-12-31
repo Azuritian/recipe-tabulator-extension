@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { dragIngredientToStep, removeIngredientFromStep } from "../lib/edit/ops.js";
-import { SAMPLE_RECIPE_PAYLOAD } from "../lib/llm/fixtures/sample-recipe.js";
+import { SAMPLE_RECIPE_PAYLOAD } from "./fixtures/sample-recipe.js";
 import {
   attachTableScrollFade,
   breakAtCommas,
@@ -314,11 +314,8 @@ describe("table renderer", () => {
   it("renders prep bands, named chips, and unused cells without orphan borders", () => {
     const html = renderRecipeTableHtml(table, {
       caption: "Skillet Eggs with Toast",
-      sampleBanner: "Sample response",
     });
 
-    assert.match(html, /rt-sample-banner/);
-    assert.match(html, /Sample response/);
     assert.match(html, /<table class="rt-recipe-table">/);
     assert.match(html, /<colgroup><col class="rt-col-label" \/>/);
     assert.equal((html.match(/<col class="rt-col-step" \/>/g) || []).length, 3);

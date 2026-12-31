@@ -7,8 +7,6 @@ import {
   normalizeLayoutPayload,
   validateRecipePayload,
 } from "../lib/llm/schema.js";
-import { mockProvider } from "../lib/llm/providers/mock.js";
-
 /**
  * Layout the prompt and JSON template describe. Since 857d841 each step
  * (entry of table.columns) carries ingredientRowIds (every ingredient row the
@@ -158,32 +156,6 @@ describe("LLM prompt: JSON template/example shows the step-row fields", () => {
       assert.equal(result.ok, true, result.ok ? "" : result.error);
       assertStepsHaveRows(example.table.columns, "example");
       assertCellsInListedSteps(example.table, "example");
-    }
-  });
-});
-
-describe("LLM prompt: sample/mock provider output follows the new layout", () => {
-  it("sample recipe validates and every step has a non-empty ingredientRowIds", async () => {
-    const generated = await mockProvider.generateStructuredRecipe({});
-    assert.equal(generated.ok, true);
-    const result = validateRecipePayload(structuredClone(generated.data));
-    assert.equal(result.ok, true, result.ok ? "" : result.error);
-    assertStepsHaveRows(generated.data.table.columns, "sample");
-    assertCellsInListedSteps(generated.data.table, "sample");
-  });
-
-  it("sample ingredient labels use no base-form cut word after a comma", async () => {
-    // Conditional ("where a cut applies"): the built-in sample (olive oil,
-    // eggs, bread) has no cut words today, so this passes now.
-    const generated = await mockProvider.generateStructuredRecipe({});
-    const ingredients = generated.data.table.rows.filter((row) => row.kind === "ingredient");
-    for (const row of ingredients) {
-      const descriptors = String(row.label).split(",").slice(1).join(",");
-      assert.doesNotMatch(
-        descriptors,
-        BASE_FORM_CUTS,
-        'sample ingredient "' + row.label + '" uses a base-form cut word',
-      );
     }
   });
 });

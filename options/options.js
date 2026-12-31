@@ -32,9 +32,6 @@ const refreshBtn = /** @type {HTMLButtonElement} */ (document.getElementById("re
 const modelsMetaEl = /** @type {HTMLElement} */ (document.getElementById("models-meta"));
 const textCapEnabledEl = /** @type {HTMLInputElement} */ (document.getElementById("text-cap-enabled"));
 const textCapEl = /** @type {HTMLInputElement} */ (document.getElementById("text-cap"));
-const useSampleRecipeEl = /** @type {HTMLInputElement} */ (
-  document.getElementById("use-sample-recipe")
-);
 const showToolsInStepsEl = /** @type {HTMLInputElement} */ (
   document.getElementById("show-tools-in-steps")
 );
@@ -78,7 +75,6 @@ function syncEngineControls() {
     "refresh-models",
     "model-override",
     "reasoning",
-    "use-sample-recipe",
   ];
   for (const id of ids) {
     const node = document.getElementById(id);
@@ -214,7 +210,6 @@ function paintForm(settings) {
   textCapEnabledEl.checked = capped;
   textCapEl.disabled = !capped;
   if (capped) textCapEl.value = String(settings.textCap);
-  useSampleRecipeEl.checked = Boolean(settings.useSampleRecipe);
   showToolsInStepsEl.checked = Boolean(settings.showToolsInSteps);
   engineLocalEl.checked = settings.engine !== "model";
   engineModelEl.checked = settings.engine === "model";
@@ -302,7 +297,6 @@ clearKeyBtn.addEventListener("click", async () => {
       textCap: textCapEnabledEl.checked
         ? Math.max(1000, Number(textCapEl.value) || 30000)
         : null,
-      useSampleRecipe: useSampleRecipeEl.checked,
       showToolsInSteps: showToolsInStepsEl.checked,
       providerNoticeAccepted: existing.providerNoticeAccepted,
     });
@@ -326,7 +320,6 @@ providerEl.addEventListener("change", () => {
     textCap: textCapEnabledEl.checked
       ? Math.max(1000, Number(textCapEl.value) || 30000)
       : null,
-    useSampleRecipe: useSampleRecipeEl.checked,
     showToolsInSteps: showToolsInStepsEl.checked,
     engine: selectedEngine(),
   };
@@ -457,7 +450,6 @@ form.addEventListener("submit", async (event) => {
       textCap: textCapEnabledEl.checked
         ? Math.max(1000, Number(textCapEl.value) || 30000)
         : null,
-      useSampleRecipe: useSampleRecipeEl.checked,
       showToolsInSteps: showToolsInStepsEl.checked,
       engine: selectedEngine(),
       providerNoticeAccepted: existing.providerNoticeAccepted,
@@ -476,7 +468,7 @@ form.addEventListener("submit", async (event) => {
         setStatus(t("optionsErrorKeyInvalid", detail), "error");
         fillModels([], "", { enabled: false });
         modelsMetaEl.textContent = t("optionsModelsNeedKeyHint");
-        // Keep previous key and settings untouched; re-sync controls (e.g. sample).
+        // Keep previous key and settings untouched; re-sync controls.
         forgetKeyEdit(providerId);
         paintForm(existing);
         return;
@@ -487,13 +479,11 @@ form.addEventListener("submit", async (event) => {
       );
     } else if (keyDecision.action === "clear") {
       next = clearProviderKey(next, providerId);
-    } else if (existing.apiKey && !hasVerifiedModels(next) && !next.useSampleRecipe) {
+    } else if (existing.apiKey && !hasVerifiedModels(next)) {
       // Saved key but no verified model list yet — try to re-list.
-      // (Sample-off with no key falls through and persists — do not trap the toggle.)
       const listed = await provider.listModels(existing.apiKey);
       if (!listed.ok) {
-        // Do not blank a cached picker. Still persist prefs (sample-off) so a
-        // live-list blip cannot restore the sample checkbox via paintForm(existing).
+        // Do not blank a cached picker. Still persist prefs on list failure.
         if (!shouldBlankModelsOnListFailure(existing)) {
           fillModels(existing.cachedModels, next.modelId || existing.modelId, {
             enabled: true,
@@ -526,17 +516,12 @@ form.addEventListener("submit", async (event) => {
     delete keyEditedFor[providerId];
     paintForm(saved);
     const effective = resolveModelId(saved);
-    // Sample-off with no key is a valid save; live tabulate still needs a key.
-    if (!saved.apiKey && !saved.useSampleRecipe) {
-      setStatus(t("optionsStatusSavedSampleOffNoKey"), "ok");
-    } else {
-      setStatus(
-        effective
-          ? t("optionsStatusSaved", effective)
-          : t("optionsStatusSavedNoModel"),
-        "ok",
-      );
-    }
+    setStatus(
+      effective
+        ? t("optionsStatusSaved", effective)
+        : t("optionsStatusSavedNoModel"),
+      "ok",
+    );
   } finally {
     saveBtn.disabled = false;
   }

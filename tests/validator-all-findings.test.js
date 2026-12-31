@@ -32,7 +32,7 @@ import { dirname, join } from "node:path";
 import { afterEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { SAMPLE_RECIPE_PAYLOAD } from "../lib/llm/fixtures/sample-recipe.js";
+import { SAMPLE_RECIPE_PAYLOAD } from "./fixtures/sample-recipe.js";
 import { tabulateCandidate } from "../lib/llm/pipeline.js";
 import { encodeSse, streamFromText } from "../lib/llm/sse.js";
 import { renderRecipeTableHtml, warningPhrase } from "../lib/table/render.js";

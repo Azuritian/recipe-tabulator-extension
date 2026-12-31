@@ -14,7 +14,7 @@ import {
   totalWhenOnlyUnitChanges,
 } from "../lib/edit/amount.js";
 import { convertQuantity, unitsConvertible } from "../lib/edit/units.js";
-import { SAMPLE_RECIPE_PAYLOAD } from "../lib/llm/fixtures/sample-recipe.js";
+import { SAMPLE_RECIPE_PAYLOAD } from "./fixtures/sample-recipe.js";
 import { validateRecipePayload } from "../lib/llm/schema.js";
 
 /**
